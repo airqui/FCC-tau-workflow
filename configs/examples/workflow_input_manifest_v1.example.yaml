@@ -1,0 +1,24 @@
+schema_version: fcc_tau_input_manifest_v1
+campaign_id: future_benchmark_example
+sample: P8H
+sources:
+  - source_file_id: "910000000"
+    uri: /data/input/out_0.hepmc
+    format: hepmc3
+    event_count: 1000
+    checksum:
+      algorithm: sha256
+      value: "1111111111111111111111111111111111111111111111111111111111111111"
+    metadata:
+      generator: PYTHIA8
+      source_label: out_0.hepmc
+  - source_file_id: "910000001"
+    uri: /data/input/out_1.hepmc
+    format: hepmc3
+    event_count: 1000
+    checksum:
+      algorithm: sha256
+      value: "2222222222222222222222222222222222222222222222222222222222222222"
+    metadata:
+      generator: PYTHIA8
+      source_label: out_1.hepmc

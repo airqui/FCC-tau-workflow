@@ -1,9 +1,13 @@
 # FCC-ee ILD tau workflow
 
 This repository provides the production and truth-association workflow for
-FCC-ee tau samples reconstructed with ILD. Its validated chain is:
+FCC-ee tau samples reconstructed with ILD. Its historical validated chain is:
 
 `STDHEP -> SIM -> REC -> RecoMCTruthLinkTruthlinkV1 -> L_direct -> L_ancestor -> versioned products`
+
+For all new campaigns, the canonical PFO-to-MC collection is the standard
+`RecoMCTruthLink`; the production method is recorded separately in the v2 data
+contract.
 
 The linker records candidate contributors; L_direct selects an immediate contributor and L_ancestor maps it to nearest unique selected generator provenance.
 
@@ -18,6 +22,8 @@ The validated environment is Key4hep `2026-08-21`, detector
   validation, and the two truth-link production modes.
 - [Truth linking and assignment](docs/TRUTH_LINKING_AND_ASSIGNMENT.md):
   RecoMCTruthLinker, packed weights, L_direct, L_ancestor, and contracts.
+- [Data contracts](docs/DATA_CONTRACTS.md): canonical campaign, input, and
+  product manifests plus standard `RecoMCTruthLink` policy.
 - [Datasets and provenance](docs/DATASETS_AND_PROVENANCE.md): W, P8C, P8O,
   campaign inventory, storage, and reproducibility.
 - [Troubleshooting](docs/TROUBLESHOOTING.md): known failure symptoms and fixes.

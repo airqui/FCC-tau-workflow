@@ -1,0 +1,49 @@
+contract: fcc_tau_association_v2
+status: canonical_future
+scientific_definitions:
+  direct_assignment: truthlink_assignment_v1
+  ancestor_assignment: truthlink_ancestor_assignment_v1
+  selected_truth: selected_truth_v1
+  note: Relation naming and production mode do not alter the frozen assignment algorithms.
+authoritative_event_identity:
+  fields: [sample, source_file_id, event_in_file]
+  event_in_file_indexing: zero_based
+  edm_event_header_independent: true
+pfo_identity:
+  fields: [sample, source_file_id, event_in_file, pfo_index]
+truth_identity:
+  fields: [sample, source_file_id, event_in_file, mc_index]
+canonical_truth_relations:
+  profile: standard_reco_mc_truth_link_v1
+  producer: RecoMCTruthLinker
+  primary_collection: RecoMCTruthLink
+  full_reco_relation: true
+  required_collections:
+    - RecoMCTruthLink
+    - MCTruthRecoLink
+    - MarlinTrkTracksMCTruthLink
+    - MCTruthMarlinTrkTracksLink
+    - ClusterMCTruthLink
+    - MCTruthClusterLink
+    - CalohitMCTruthLink
+  runtime_checks_required:
+    - collection_presence
+    - valid_endpoints
+    - finite_weights
+    - inverse_consistency
+    - single_producer
+legacy_compatibility:
+  profile: legacy_truthlink_v1
+  mode: historical_read_only
+  primary_collection: RecoMCTruthLinkTruthlinkV1
+  implicit_fallback: forbidden
+provenance_required:
+  - campaign_id
+  - sample
+  - source_file_id
+  - event_count
+  - source_and_product_checksum_or_receipt
+  - relation_generation_mode
+  - relation_collection_inventory
+  - direct_and_ancestor_definition_versions
+  - validation_status_and_receipt

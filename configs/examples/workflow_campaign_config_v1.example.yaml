@@ -1,0 +1,28 @@
+schema_version: fcc_tau_campaign_config_v1
+campaign_id: future_benchmark_example
+sample: P8H
+input_manifest: /data/manifests/P8H_inputs.yaml
+software:
+  key4hep_release: REPLACE_WITH_PINNED_RELEASE_BUILD
+  ildconfig_commit: REPLACE_WITH_PINNED_COMMIT
+detector:
+  model: ILD_FCCee
+  geometry_version: REPLACE_WITH_PINNED_GEOMETRY_VERSION
+  compact_file: /data/geometry/REPLACE_WITH_PINNED_COMPACT.xml
+reconstruction:
+  configuration: /data/config/REPLACE_WITH_PINNED_RECONSTRUCTION.py
+  truth_relation_profile: standard_reco_mc_truth_link_v1
+  truth_link_generation_mode: integrated_reconstruction
+outputs:
+  root: /data/production/future_benchmark_example
+  product_manifest: /data/production/future_benchmark_example/products.yaml
+validation:
+  required_checks:
+    - event_counts
+    - collection_inventory
+    - truth_relation_endpoints
+    - finite_relation_weights
+    - inverse_relation_consistency
+    - single_relation_producer
+    - assignment_schemas
+    - artifact_provenance

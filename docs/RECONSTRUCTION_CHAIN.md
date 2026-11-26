@@ -155,7 +155,7 @@ truth-linked REC and extracts L_direct. L_ancestor is then produced by
 ```text
 SIM
  -> ILD reconstruction including RecoMCTruthLinker in the same job
- -> REC already containing RecoMCTruthLinkTruthlinkV1
+ -> REC already containing canonical RecoMCTruthLink
  -> L_direct
  -> L_ancestor
 ```
@@ -170,20 +170,22 @@ post-linker against an integrated-linker REC. It requires:
 - the same event count;
 - unchanged pre-existing REC content;
 - identical `PandoraPFOs`, tracks, and clusters;
-- identical `RecoMCTruthLinkTruthlinkV1` candidate relations;
+- identical PFO-to-MC candidate endpoints and weights after accounting for the
+  explicitly declared historical/canonical collection name;
 - identical packed weights;
 - identical L_direct output;
 - identical L_ancestor output.
 
 Only a passing A/B validation can promote Mode B to `VALIDATED`.
 
-### Desired future workflow behavior
+### Future campaign contract
 
-**DESIRED FUTURE WORKFLOW BEHAVIOR — not currently implemented:** if
-`RecoMCTruthLinkTruthlinkV1` exists and is non-empty, downstream orchestration
-should skip the REC-only linker. If the collection is missing or empty, it
-should run the REC-only linker. Current users must inspect the collection and
-choose Mode A explicitly.
+For new campaigns, `RecoMCTruthLink` is mandatory and there is no implicit
+fallback to `RecoMCTruthLinkTruthlinkV1`. Production orchestration must record
+whether links were created during reconstruction or by validated
+postprocessing, verify the declared collections, and fail closed when the
+canonical collection is missing. Historical Mode-A products remain readable
+only through the explicit legacy profile. See [Data contracts](DATA_CONTRACTS.md).
 
 For the relation and assignment semantics, continue with
 [Truth linking and assignment](TRUTH_LINKING_AND_ASSIGNMENT.md).

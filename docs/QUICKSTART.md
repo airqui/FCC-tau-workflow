@@ -173,21 +173,21 @@ for statuses and the versioned data contract.
 
 ## 9. Hand products to TausFCCee
 
-The workflow owns both `fcc_tau_association_v1` and
-`fcc_tau_workflow_product_manifest_v1`. Copy the maintained example and replace
-its data paths with the products created above:
+The workflow owns `fcc_tau_association_v2` and
+`fcc_tau_workflow_product_manifest_v2` for new campaigns. Copy the canonical
+example and replace its artifact URIs, counts, checksums, inventories, and
+validation receipts:
 
 ```bash
-cp configs/examples/workflow_product_manifest_v1.example.yaml \
+cp configs/examples/workflow_product_manifest_v2.example.yaml \
   /path/to/writable/products.yaml
 ```
 
-The complete example names the sample label, stable `source_file_id`, source
-REC, L_direct Parquet, L_ancestor Parquet, truth-definition version, and
-provenance summary. The authoritative event identity is
-`(sample, source_file_id, event_in_file)`; add `pfo_index` or `mc_index` for
-object identity. Transfer the data or make those paths visible to the analysis
-job; never add a Python import or clone-relative absolute path.
+The authoritative event identity is `(sample, source_file_id, event_in_file)`;
+add `pfo_index` or `mc_index` for object identity. The v1 example is retained
+only for frozen historical products. Transfer data files or make their URIs
+visible to the analysis job; never add a Python import or clone-relative
+absolute path. See [Data contracts](DATA_CONTRACTS.md).
 
 ## 10. Run the maintained one-event regression smoke test
 

@@ -27,21 +27,16 @@ interchangeable definitions of truth.
 contributor and its packed track/cluster weight. L_direct makes the later,
 explicit reduction.
 
-`TruthlinkV1` is the maintained suffix used to keep these output collections
-separate from pre-existing relation names. It is a collection-naming and
-provenance convention, not a different `RecoMCTruthLinker` algorithm. The
-configured flow is:
+For all new campaigns the canonical PFO-to-MC collection is
+`RecoMCTruthLink`. The standard configured producer also declares the inverse,
+track, cluster, and calorimeter-hit relations listed in
+[Data contracts](DATA_CONTRACTS.md#truth-relation-policy). `L_direct` consumes
+the declared primary relation without changing its frozen reduction rule.
 
-```text
-RecoMCTruthLinker
-  -> TruthlinkV1 candidate relation collections
-     - RecoMCTruthLinkTruthlinkV1 [PFO -> MC; consumed by L_direct]
-     - MCTruthRecoLinkTruthlinkV1 [MC -> PFO; persisted supporting relation]
-     - MarlinTrkTracksMCTruthLinkTruthlinkV1 [persisted supporting relation]
-     - ClusterMCTruthLinkTruthlinkV1 [persisted supporting relation]
-  -> L_direct
-  -> L_ancestor
-```
+The `TruthlinkV1` suffix remains historical collection naming, not a different
+linker algorithm. Frozen products using `RecoMCTruthLinkTruthlinkV1` remain
+readable only through the explicit `legacy_truthlink_v1` compatibility profile;
+new campaigns must not fall back to it implicitly.
 
 ## 3. Running the REC-only linker
 
@@ -52,16 +47,17 @@ Two truth-link production modes are defined:
   L_ancestor`.
 - **Mode B — SUPPORTED DESIGN / NOT YET REGRESSION-VALIDATED:** `SIM ->
   reconstruction with RecoMCTruthLinker in the same job -> REC already
-  containing RecoMCTruthLinkTruthlinkV1 -> L_direct -> L_ancestor`.
+  containing canonical RecoMCTruthLink -> L_direct -> L_ancestor`.
 
 Mode B must not be presented as validated production until the documented A/B
 gate demonstrates identical relation candidates and packed weights, unchanged
 pre-existing REC content, and identical L_direct/L_ancestor outputs. The full
 gate is in [Reconstruction chain](RECONSTRUCTION_CHAIN.md#mode-b--future-integrated-mode).
 
-**DESIRED FUTURE WORKFLOW BEHAVIOR — not currently implemented:** skip the
-REC-only linker when `RecoMCTruthLinkTruthlinkV1` already exists and is
-non-empty; otherwise run it. Current operation uses Mode A explicitly.
+For future campaigns the manifest must explicitly declare standard
+`RecoMCTruthLink`; missing canonical relations are an error, not a trigger for
+implicit `TruthlinkV1` fallback. Current historical operation uses Mode A
+explicitly.
 
 For one file, the maintained wrapper runs both the REC-only linker and the
 L_direct extractor:
@@ -105,7 +101,9 @@ the products.
 
 ## 4. Collections used
 
-The validated configuration is `configs/truthlink/linker_collections_v1.yaml`:
+The table below is the frozen historical Mode-A configuration in
+`configs/truthlink/linker_collections_v1.yaml`. New campaigns instead use the
+standard names documented in [Data contracts](DATA_CONTRACTS.md):
 
 | Role | Name |
 |---|---|
@@ -226,42 +224,33 @@ the same `SAMPLE_LABEL`, `SOURCE_ID`, source REC, and event count as L_direct.
 
 ## 9. Output contracts
 
-`configs/truthlink/assignment_v1.yaml` preserves the validated W production
-configuration and assignment provenance, including W-specific campaign counts.
-It is not the universal cross-sample interface. The authoritative
-machine-readable cross-sample contract is
-`src/fcc_tau_workflow/contracts/association_v1.yaml`, named
-`fcc_tau_association_v1`. The analysis consumer accepts the workflow-owned
-`fcc_tau_workflow_product_manifest_v1` document. Identity fields are:
+The canonical cross-repository contract is
+`src/fcc_tau_workflow/contracts/association_v2.yaml`, named
+`fcc_tau_association_v2`. It preserves `truthlink_assignment_v1`,
+`truthlink_ancestor_assignment_v1`, and `selected_truth_v1` unchanged. Future
+products use `fcc_tau_workflow_product_manifest_v2` and standard
+`RecoMCTruthLink`.
+
+Identity fields are:
 
 - event: `(sample, source_file_id, event_in_file)`;
 - PFO: add `pfo_index`;
 - truth: add `mc_index`.
 
-`sample` identifies W/P8C/P8O, `source_file_id` identifies the source file,
-`event_in_file` is its zero-based event position, and indices identify the PFO
-or MCParticle within that event. Assignment status, truth-definition version,
-source REC, event count, and input/checksum provenance must accompany the
-products. Packed or Cantor integer event IDs are convenience fields only.
+`event_in_file` is the zero-based position in the declared source file and is
+independent of EDM4hep event-header numbers. Final manifests require stable
+source IDs, event counts, collection inventories, assignment versions,
+checksums or receipts, and passing validation receipts. Copy and edit:
 
-Maintained W-style manifest example (replace the data paths for a real run):
-
-```yaml
-schema_version: fcc_tau_workflow_product_manifest_v1
-association_contract: fcc_tau_association_v1
-sample: W
-products:
-  - source_file_id: "033851393"
-    source_rec: /data/events_033851393_REC.edm4hep.root
-    direct_assignment: /data/033851393_Ldirect.parquet
-    ancestor_assignment: /data/033851393_Lancestor.parquet
-    truth_definition_version: selected_truth_v1
-    input_provenance: /data/033851393_Ldirect.json
+```bash
+cp configs/examples/workflow_product_manifest_v2.example.yaml \
+  /path/to/writable/products.yaml
 ```
 
-The same example is available at
-`configs/examples/workflow_product_manifest_v1.example.yaml`. The paths are
-user-supplied data locations, not paths to either repository.
+The frozen `fcc_tau_association_v1` and
+`fcc_tau_workflow_product_manifest_v1` remain accepted only for historical
+products. See [Data contracts](DATA_CONTRACTS.md) for canonical, input, and
+campaign schemas and the explicit legacy policy.
 
 ## 10. Validation
 
