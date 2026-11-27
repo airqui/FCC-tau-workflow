@@ -18,6 +18,9 @@ def object_id(obj) -> tuple[int, int]:
     return int(identity.collectionID), int(identity.index)
 
 
+RELATIONS_BY_NAME = {spec["name"]: spec for spec in CANONICAL_RELATIONS}
+
+
 def inspect_relations(events, expected: int, sample: str, source_id: str) -> list[dict]:
     result = []
     for ordinal, event in enumerate(events):
@@ -29,8 +32,13 @@ def inspect_relations(events, expected: int, sample: str, source_id: str) -> lis
             name = spec["name"]
             if name not in available:
                 raise ValueError(f"{identity}: missing relation collection {name}")
-            for endpoint in ("from", "to"):
-                collection = spec[f"{endpoint}_collection"]
+            # LCIO-to-EDM4hep stores the three canonical inverse collections
+            # in the same typed reco-to-MC order as their forward collections.
+            # Use that order for membership and pair comparison. The inverse
+            # collection still carries the producer's inverse weights.
+            storage = RELATIONS_BY_NAME[spec["inverse_of"]] if "inverse_of" in spec else spec
+            from_collection, to_collection = storage["from_collection"], storage["to_collection"]
+            for collection in (from_collection, to_collection):
                 if collection in endpoint_ids:
                     continue
                 if collection == "CalorimeterHits":
@@ -49,8 +57,8 @@ def inspect_relations(events, expected: int, sample: str, source_id: str) -> lis
             links = event.get(name)
             for link in links:
                 start, end = object_id(link.getFrom()), object_id(link.getTo())
-                if (start not in endpoint_ids[spec["from_collection"]]
-                        or end not in endpoint_ids[spec["to_collection"]]):
+                if (start not in endpoint_ids[from_collection]
+                        or end not in endpoint_ids[to_collection]):
                     raise ValueError(f"{identity}: invalid endpoint in {name}: {(start, end)}")
                 if not math.isfinite(link.getWeight()):
                     raise ValueError(f"{identity}: non-finite weight in {name}")
@@ -59,7 +67,7 @@ def inspect_relations(events, expected: int, sample: str, source_id: str) -> lis
             counts[name] = len(links)
         for spec in CANONICAL_RELATIONS:
             inverse = spec.get("inverse_of")
-            if inverse and relations[spec["name"]] != {(b, a) for a, b in relations[inverse]}:
+            if inverse and relations[spec["name"]] != relations[inverse]:
                 raise ValueError(f"{identity}: inverse endpoints differ for {inverse} and {spec['name']}")
         result.append({**dict(zip(EVENT_KEY_FIELDS, identity)), "relations": counts,
                        "present_but_empty": [name for name, count in counts.items() if count == 0]})
