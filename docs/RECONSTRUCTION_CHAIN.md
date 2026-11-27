@@ -237,3 +237,50 @@ The count and link checks do not replace the integrated-mode regression gate.
 The validation receipt records input-manifest and artifact hashes. Final V2
 `products.yaml` is produced only after the required L_direct and L_ancestor
 products and provenance are available.
+
+### Configure a campaign and preflight a pilot
+
+Use `configs/campaigns/pythia8_pr209_pilot.yaml` as a starting profile.
+
+- Set `input_manifest` to a canonical input manifest. Paths can be absolute,
+  relative to the campaign YAML, or supplied through an environment reference
+  such as `${FCC_TAU_INPUT_MANIFEST}`. Keep the manifest's campaign and sample in
+  sync with the profile. Give each source its established string
+  `source_file_id`, path, format, SHA-256, and event count when known.
+- Use `format: hepmc3` for ASCII `.hepmc` or `.hepmc3` files, or
+  `format: stdhep` for `.stdhep` and `.stdhep.gz`. If the campaign sets
+  `simulation.input_format`, it must match the selected source. DDSim reads
+  HepMC3 directly. The launcher decompresses gzip STDHEP in its scratch area.
+- Set `simulation.events_per_source` or override it with `--events N`. Use
+  a positive integer within the available source count. The default for
+  profiles without this setting is three events. Each invocation selects one
+  source by `--source-id`.
+- Under `software`, set `key4hep_setup` and `setup_sha256`,
+  `lcg_externals_manifest` and `lcg_externals_sha256`, and the expected
+  `package_revisions`. Set `ildconfig_checkout` and `ildconfig_commit` to the
+  selected clean checkout and exact revision.
+- Under `detector`, set `model`, `geometry_version`, `compact_file` and
+  `compact_sha256`. The compact path can use `$K4GEO/` or a local absolute
+  or profile-relative path. Its XML basename must match the model accepted by
+  the selected upstream ILDConfig. SIM and REC use the same checked compact.
+- Set `outputs.root`, or export `FCC_TAU_PRODUCTION` for a profile that
+  references it. Keep `{source_file_id}` in `outputs.source_directory` so
+  each source has separate outputs, logs and its own validation receipt.
+
+After sourcing the selected Key4hep setup, test a small pilot without
+`--run`. Including a source ID checks that input's format, checksum and event
+scope, and checks that the source output directory is unused. Preflight
+creates no production output.
+
+```bash
+export FCC_TAU_PRODUCTION=/lhome/ific/a/airqui/FCC/pythia8_pr209_pilot_20261127
+pilot=configs/campaigns/pythia8_pr209_pilot.yaml
+python -B scripts/workflow/run_pinned_campaign.py "$pilot" --source-id 910000000
+python -B scripts/workflow/run_pinned_campaign.py "$pilot" --source-id 910000001
+```
+
+The pilot profile requests 15 events per source. Add `--run` only when ready
+to process the preflighted inputs. Verify the two source receipts and the
+resulting association products before scaling up. The receipt records the
+requested limit and the actual zero-based event list only after the SIM/REC
+event-count check succeeds.

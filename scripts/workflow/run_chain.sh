@@ -26,11 +26,15 @@ N_EVENTS="${2:-2000}"
 
 if [[ "$INPUT_ARGUMENT" = /* ]]; then INPUT_FILE="$INPUT_ARGUMENT"; else : "${FCC_TAU_DATA:?set FCC_TAU_DATA for relative inputs}"; INPUT_FILE="$FCC_TAU_DATA/$INPUT_ARGUMENT"; fi
 test -f "$INPUT_FILE" && test -r "$INPUT_FILE" || fail "no se puede leer la entrada: $INPUT_FILE" 10
-case "$INPUT_FILE" in *.stdhep|*.stdhep.gz) ;; *) fail "entrada no STDHEP: $INPUT_FILE" 11 ;; esac
+INPUT_FORMAT="${FCC_TAU_INPUT_FORMAT:-stdhep}"
+case "$INPUT_FORMAT:$INPUT_FILE" in
+    stdhep:*.stdhep|stdhep:*.stdhep.gz|hepmc3:*.hepmc|hepmc3:*.hepmc3) ;;
+    *) fail "formato de entrada incompatible o no soportado ($INPUT_FORMAT): $INPUT_FILE" 11 ;;
+esac
 INPUT_FILE="$(cd "$(dirname "$INPUT_FILE")" && pwd)/$(basename "$INPUT_FILE")"
 
 INPUT_BASENAME="$(basename "$INPUT_FILE")"
-SAMPLE_NAME="${INPUT_BASENAME%.gz}"; SAMPLE_NAME="${SAMPLE_NAME%.stdhep}"
+SAMPLE_NAME="${INPUT_BASENAME%.gz}"; SAMPLE_NAME="${SAMPLE_NAME%.*}"
 OUTPUT_DIR="$FCC_TAU_OUTPUT/$SAMPLE_NAME"
 LOG_DIR="$FCC_TAU_LOG/$SAMPLE_NAME"
 SIM_FILE="$OUTPUT_DIR/${SAMPLE_NAME}_SIM.edm4hep.root"
@@ -68,13 +72,14 @@ INPUT_SIZE=$(stat -c %s "$INPUT_FILE")
     echo "campaign=$FCC_TAU_CAMPAIGN"
     echo "start=$RUN_START_ISO"
     echo "input=$INPUT_FILE"
+    echo "input_format=$INPUT_FORMAT"
     echo "requested_events=$N_EVENTS"
     echo "input_compressed_bytes=$INPUT_SIZE"
     echo "lustre_free_before_bytes=$FREE_BEFORE"
 } > "$METRICS_FILE"
 
 WORK_DIR="$(mktemp -d "$FCC_TAU_TMP/${SAMPLE_NAME}.XXXXXX")"
-if [[ "$INPUT_FILE" == *.gz ]]; then
+if [[ "$INPUT_FORMAT" == stdhep && "$INPUT_FILE" == *.gz ]]; then
     LOCAL_INPUT="$WORK_DIR/${SAMPLE_NAME}.stdhep"
     echo "Verificando y descomprimiendo temporalmente en Lustre..."
     gzip -t "$INPUT_FILE"
@@ -82,14 +87,14 @@ if [[ "$INPUT_FILE" == *.gz ]]; then
 else
     LOCAL_INPUT="$INPUT_FILE"
 fi
-test -s "$LOCAL_INPUT" || fail "STDHEP vacio: $LOCAL_INPUT" 14
+test -s "$LOCAL_INPUT" || fail "entrada vacia: $LOCAL_INPUT" 14
 echo "input_uncompressed_bytes=$(stat -c %s "$LOCAL_INPUT")" >> "$METRICS_FILE"
 test -r "$ILDCONFIG_DIR/ddsim_steer.py" || fail "falta ddsim_steer.py" 15
 test -r "$ILDCONFIG_DIR/ILDReconstruction.py" || fail "falta ILDReconstruction.py" 16
 
 {
     echo "Fecha: $RUN_START_ISO"; echo "Host: $(hostname)"; echo "Campaña: $FCC_TAU_CAMPAIGN"
-    echo "Entrada: $INPUT_FILE"; echo "STDHEP usado: $LOCAL_INPUT"; echo "Eventos: $N_EVENTS"
+    echo "Entrada: $INPUT_FILE"; echo "Entrada usada ($INPUT_FORMAT): $LOCAL_INPUT"; echo "Eventos: $N_EVENTS"
     echo "Geometria: $COMPACT_FILE"; echo "Modelo: $FCC_TAU_DETECTOR_MODEL"; echo "ILDConfig: $ILDCONFIG_DIR"
 } | tee "$LOG_DIR/run_information.txt"
 
@@ -126,18 +131,22 @@ echo "sim_bytes=$(stat -c %s "$SIM_FILE")" >> "$METRICS_FILE"
 
 echo "=== Reconstruccion ILD ==="
 RECO_START=$(date +%s)
-RECO_ARGS=()
+if [[ ${FCC_TAU_RECO_EXPLICIT_COMPACT:-0} == 1 ]]; then
+    RECO_ARGS=(--compactFile="$COMPACT_FILE")
+else
+    RECO_ARGS=(--detectorModel="$FCC_TAU_DETECTOR_MODEL")
+fi
 if [[ -n ${FCC_TAU_CMS_ENERGY:-} ]]; then
     RECO_ARGS+=(--cmsEnergy "$FCC_TAU_CMS_ENERGY")
 fi
 set +e
 if (( ${#TIME_COMMAND[@]} )); then
     "${TIME_COMMAND[@]}" -o "$LOG_DIR/reconstruction.time" k4run ILDReconstruction.py \
-        --detectorModel="$FCC_TAU_DETECTOR_MODEL" --inputFiles="$SIM_FILE" \
-        --outputFileBase="$OUTPUT_BASE" --num-events=-1 "${RECO_ARGS[@]}" 2>&1 | tee "$LOG_DIR/reconstruction.log"
+        "${RECO_ARGS[@]}" --inputFiles="$SIM_FILE" \
+        --outputFileBase="$OUTPUT_BASE" --num-events=-1 2>&1 | tee "$LOG_DIR/reconstruction.log"
 else
-    k4run ILDReconstruction.py --detectorModel="$FCC_TAU_DETECTOR_MODEL" --inputFiles="$SIM_FILE" \
-        --outputFileBase="$OUTPUT_BASE" --num-events=-1 "${RECO_ARGS[@]}" 2>&1 | tee "$LOG_DIR/reconstruction.log"
+    k4run ILDReconstruction.py "${RECO_ARGS[@]}" --inputFiles="$SIM_FILE" \
+        --outputFileBase="$OUTPUT_BASE" --num-events=-1 2>&1 | tee "$LOG_DIR/reconstruction.log"
 fi
 RECO_STATUS=${PIPESTATUS[0]}
 set -e

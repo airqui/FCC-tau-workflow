@@ -1,0 +1,26 @@
+schema_version: fcc_tau_input_manifest_v1
+campaign_id: pythia8_pr209_pilot
+sample: P8H_PR209
+sources:
+- source_file_id: '910000000'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/samples_pythia_20260909/hepmc/out_0.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 3f8d6fc2eb028d7d050c9821a9a12d8ab5443a7df95b949d9eae3797236e83e4
+  metadata:
+    generator: standalone PYTHIA8 20260909
+    historical_sample: P8H
+    historical_input_manifest: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/P8_stable20260408_AB_10k/manifests/input_manifest.csv
+- source_file_id: '910000001'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/samples_pythia_20260909/hepmc/out_1.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 38b1318fd7bf608868f2af86212ef4f0d3920d191936a5fc31e405841969d6fb
+  metadata:
+    generator: standalone PYTHIA8 20260909
+    historical_sample: P8H
+    historical_input_manifest: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/P8_stable20260408_AB_10k/manifests/input_manifest.csv

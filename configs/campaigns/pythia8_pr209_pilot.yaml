@@ -1,0 +1,47 @@
+schema_version: fcc_tau_campaign_config_v1
+campaign_id: pythia8_pr209_pilot
+sample: P8H_PR209
+input_manifest: pythia8_pr209_pilot.inputs.yaml
+software:
+  key4hep_release: devkey-head-2026-11-26-el9-gcc16-opt
+  key4hep_setup: /cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Thu/x86_64-el9-gcc16-opt/setup.sh
+  setup_sha256: af59f300deecad031f7f8d4d500c2624c17077d404761cffa0f4aa8b9a5743d8
+  lcg_externals_manifest: /cvmfs/sft-nightlies.cern.ch/lcg/nightlies/devkey-head/Thu/LCG_externals_x86_64-el9-gcc16-opt.txt
+  lcg_externals_sha256: ab1919aadfefea1748416299db4704a8d2c2618fd3adf3ef49271674b5647b54
+  package_revisions:
+    clupatra: c1fbe293b4b0b6aa59d9c3dd5927a3a08894a8f5
+    k4rectracker: 1cb7c19546450e920257c0ef18971ffb76fe7774
+    marlinreco: 0fbf372da710e420f79d1812dc22118b59ddad00
+    k4geo: 8332d82a20e2ffbb428f3c00fe8d5c8a999a03f3
+  ildconfig_checkout: ../../../fcc-tau-dependencies/ILDConfig_pr209_5e2b3af
+  ildconfig_commit: 5e2b3afee29cfd75d7528eb11354783be212db82
+detector:
+  model: ILD_FCCee_v01
+  geometry_version: v01
+  compact_file: $K4GEO/FCCee/ILD_FCCee/compact/ILD_FCCee_v01/ILD_FCCee_v01.xml
+  compact_sha256: 6971c7db932873bf1051a9d250acf06a48ba1952b1f22c157f517719d39d694e
+reconstruction:
+  cms_energy_gev: 91
+  configuration: StandardConfig/production/ILDReconstruction.py
+  truth_relation_profile: standard_reco_mc_truth_link_v1
+  truth_link_generation_mode: integrated_reconstruction
+outputs:
+  root: ${FCC_TAU_PRODUCTION}
+  source_directory: '{source_file_id}'
+  product_manifest: products.yaml
+  validation_receipt: rec_relations.json
+validation:
+  required_checks:
+  - event_counts
+  - collection_inventory
+  - nonempty_relation_evidence
+  - truth_relation_endpoints
+  - finite_relation_weights
+  - inverse_relation_consistency
+  - single_relation_producer
+  - source_event_identity
+  - artifact_provenance
+  - complete_cross_source_pfo_identity
+simulation:
+  input_format: hepmc3
+  events_per_source: 15
