@@ -97,7 +97,14 @@ if (( FORCE )); then rm -f -- "$SIM_FILE" "$REC_FILE"; fi
 TIME_COMMAND=()
 if test -x /usr/bin/time; then TIME_COMMAND=(/usr/bin/time -v); fi
 
-cd "$ILDCONFIG_DIR"
+if [[ ${FCC_TAU_ISOLATE_STEERING:-0} == 1 ]]; then
+    # Upstream uses relative steering paths and some services write to cwd.
+    mkdir "$WORK_DIR/steering"
+    ln -s -- "$ILDCONFIG_DIR"/* "$WORK_DIR/steering/"
+    cd "$WORK_DIR/steering"
+else
+    cd "$ILDCONFIG_DIR"
+fi
 echo "=== Simulacion DD4hep ==="
 DDSIM_START=$(date +%s)
 set +e
@@ -119,14 +126,18 @@ echo "sim_bytes=$(stat -c %s "$SIM_FILE")" >> "$METRICS_FILE"
 
 echo "=== Reconstruccion ILD ==="
 RECO_START=$(date +%s)
+RECO_ARGS=()
+if [[ -n ${FCC_TAU_CMS_ENERGY:-} ]]; then
+    RECO_ARGS+=(--cmsEnergy "$FCC_TAU_CMS_ENERGY")
+fi
 set +e
 if (( ${#TIME_COMMAND[@]} )); then
     "${TIME_COMMAND[@]}" -o "$LOG_DIR/reconstruction.time" k4run ILDReconstruction.py \
         --detectorModel="$FCC_TAU_DETECTOR_MODEL" --inputFiles="$SIM_FILE" \
-        --outputFileBase="$OUTPUT_BASE" --num-events=-1 2>&1 | tee "$LOG_DIR/reconstruction.log"
+        --outputFileBase="$OUTPUT_BASE" --num-events=-1 "${RECO_ARGS[@]}" 2>&1 | tee "$LOG_DIR/reconstruction.log"
 else
     k4run ILDReconstruction.py --detectorModel="$FCC_TAU_DETECTOR_MODEL" --inputFiles="$SIM_FILE" \
-        --outputFileBase="$OUTPUT_BASE" --num-events=-1 2>&1 | tee "$LOG_DIR/reconstruction.log"
+        --outputFileBase="$OUTPUT_BASE" --num-events=-1 "${RECO_ARGS[@]}" 2>&1 | tee "$LOG_DIR/reconstruction.log"
 fi
 RECO_STATUS=${PIPESTATUS[0]}
 set -e

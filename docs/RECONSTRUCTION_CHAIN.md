@@ -189,3 +189,51 @@ only through the explicit legacy profile. See [Data contracts](DATA_CONTRACTS.md
 
 For the relation and assignment semantics, continue with
 [Truth linking and assignment](TRUTH_LINKING_AND_ASSIGNMENT.md).
+
+## Pinned PR #209 micro-smoke
+
+The opt-in campaign `configs/campaigns/ild_pr209_smoke.yaml` selects the
+2026-11-26 LCG `devkey-head` build, the detached ILDConfig PR #209 checkout, and
+the corrected `ILD_FCCee_v01` compact. The `Thu` view rotates. Preflight checks
+the setup and externals hashes, all four package revision records, the compact
+hash, the clean ILDConfig checkout and exact HEAD, and CLI resolution.
+
+From the workflow repository root, run the configuration-only preflight:
+
+```bash
+source /cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Thu/x86_64-el9-gcc16-opt/setup.sh
+python -B scripts/workflow/run_pinned_campaign.py configs/campaigns/ild_pr209_smoke.yaml
+```
+
+For the future event smoke, use a canonical `fcc_tau_input_manifest_v1` for
+campaign `ild_pr209_smoke`, sample `W`, and a checksummed generator STDHEP
+source. Use its existing stable source ID. A fresh micro-SIM is produced with
+the same compact used by upstream REC. Historical SIM files require verified
+geometry provenance before reuse.
+
+```bash
+export FCC_TAU_INPUT_MANIFEST=/absolute/path/to/inputs.yaml
+export FCC_TAU_PRODUCTION=/absolute/path/to/new-smoke-output
+python -B scripts/workflow/run_pinned_campaign.py configs/campaigns/ild_pr209_smoke.yaml \
+  --run --source-id "$SOURCE_ID" --events 3
+```
+
+This command runs `run_chain.sh` using upstream `ILDReconstruction.py` at 91 GeV.
+It stores SIM, REC and logs under the stable source directory and refuses
+to reuse that directory. The isolated steering working directory keeps runtime
+logs out of the pinned checkout.
+
+The post-run check compares SIM and REC event counts and headers, then records
+zero-based identities from the selected input-manifest source. It checks the
+seven V2 relations for collection presence, payload, endpoint membership and
+finite weights, and compares the endpoint pairs for inverse relations. Empty
+collections are reported separately because a placeholder and a genuinely
+empty collection cannot be distinguished from persisted contents alone. The
+smoke requires some link payload for each relation across the sample. If a
+relation has no payload, inspect the receipt and the upstream producer.
+Single-producer configuration is established by the pinned upstream steering.
+The count and link checks do not replace the integrated-mode regression gate.
+
+The validation receipt records input-manifest and artifact hashes. Final V2
+`products.yaml` is produced only after the required L_direct and L_ancestor
+products and provenance are available.

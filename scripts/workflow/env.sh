@@ -43,8 +43,8 @@ test -d "$ILDCONFIG_ROOT/.git" || {
     echo "ERROR: ILDConfig is unavailable at $ILDCONFIG_ROOT; run bootstrap_ildconfig.sh" >&2
     return 1 2>/dev/null || exit 1
 }
-[[ "$(git -C "$ILDCONFIG_ROOT" rev-parse HEAD)" == "279b180a88597e45dfaf84f35d1b8b5358300079" ]] || {
-    echo "ERROR: ILDConfig is not at the validated commit" >&2
+[[ "$(git -C "$ILDCONFIG_ROOT" rev-parse HEAD)" == "${FCC_TAU_ILDCONFIG_COMMIT:-279b180a88597e45dfaf84f35d1b8b5358300079}" ]] || {
+    echo "ERROR: ILDConfig HEAD does not match ${FCC_TAU_ILDCONFIG_COMMIT:-279b180a88597e45dfaf84f35d1b8b5358300079}: $ILDCONFIG_ROOT" >&2
     return 1 2>/dev/null || exit 1
 }
 export FCC_TAU_ENV_LOADED_REPO="$_fcc_tau_resolved_repo"
