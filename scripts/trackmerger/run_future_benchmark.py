@@ -32,10 +32,10 @@ FROZEN_A_REC = Path(
 )
 FROZEN_A_REC_SHA256 = "c86ac1eda781c206ee3ec29c0e37caf5d8c93d81a83b866db1860a61d433257d"
 FROZEN_A_DIRECT = Path(
-    "/lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/audit/benchmark2000/A/direct.parquet"
+    "/lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/audit/benchmark2000/A/direct.parquet"
 )
 FROZEN_A_ANCESTOR = Path(
-    "/lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/audit/benchmark2000/A/ancestor.parquet"
+    "/lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/audit/benchmark2000/A/ancestor.parquet"
 )
 FROZEN_K4REC_SHA = "5b048492ebd0a5b780c012854be14be79d497b2d"
 FROZEN_ILDCONFIG_SHA = "a0b43f645e0c27f356d82a37ed0b3f67840f3895"
@@ -566,9 +566,9 @@ def prepare_analysis_config(cfg: dict[str, str]) -> Path:
             f"        presentation_label: B {cfg['BENCHMARK_LABEL']} — {cfg['TRACK_COLLECTION']}",
         "        rec: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/TrackMerger_Pandora_AB/nightly_20260916/benchmark2000/B/events_000242385_B_RefittedGreedyMergedTracks_REC.edm4hep.root":
             f"        rec: {paths['full_rec']}",
-        "        direct: /lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/audit/benchmark2000/B/direct.parquet":
+        "        direct: /lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/audit/benchmark2000/B/direct.parquet":
             f"        direct: {assignment_paths(cfg, 'full')['direct']}",
-        "        ancestor: /lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/audit/benchmark2000/B/ancestor.parquet":
+        "        ancestor: /lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/audit/benchmark2000/B/ancestor.parquet":
             f"        ancestor: {assignment_paths(cfg, 'full')['ancestor']}",
         "        provenance: authoritative B; RefittedGreedyMergedTracks to Pandora and repaired equivalent primary truth linker":
             f"        provenance: candidate B {cfg['BENCHMARK_LABEL']}; {cfg['TRACK_COLLECTION']} to Pandora and equivalent primary truth linker",

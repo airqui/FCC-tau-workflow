@@ -49,10 +49,10 @@ A REC SHA256:
 c86ac1eda781c206ee3ec29c0e37caf5d8c93d81a83b866db1860a61d433257d
 
 A L_direct:
-/lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/audit/benchmark2000/A/direct.parquet
+/lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/audit/benchmark2000/A/direct.parquet
 
 A L_ancestor:
-/lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/audit/benchmark2000/A/ancestor.parquet
+/lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/audit/benchmark2000/A/ancestor.parquet
 ```
 
 These A products are frozen. Check their hashes and reuse them; do not
@@ -154,7 +154,7 @@ analysis script SHA256:
 c25254878e1d51c2b0835052aea621c83ddd02bc9f89fdaa88048f19aeba211e
 
 benchmark-v1 config:
-/lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/analysis/benchmark2000/
+/lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/analysis/benchmark2000/
 comparison_config.yaml
 ```
 
@@ -168,8 +168,8 @@ cd /lhome/ific/a/airqui/FCC/TausFCCee
 PYTHONPATH=$PWD/src:$PYTHONPATH \
 python scripts/analysis/build_mc_comparison.py \
   --comparison trackmerger_pandora_ab_2000 \
-  --config /lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/analysis/benchmark2000/comparison_config.yaml \
-  --output-root /lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/analysis/benchmark2000/results \
+  --config /lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/analysis/benchmark2000/comparison_config.yaml \
+  --output-root /lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/analysis/benchmark2000/results \
   --families part12 part3 part3b part4 photon_diagnostic performance
 ```
 

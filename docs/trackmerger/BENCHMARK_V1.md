@@ -99,13 +99,13 @@ three B ambiguities are frozen exact-tie outcomes.
 Detailed human-readable report:
 
 ```text
-/lhome/ific/a/airqui/FCC/TRACKMERGER_PANDORA_TAU_AB_2000EVT.md
+/lhome/ific/a/airqui/FCC/archive/trackmerger/reports/TRACKMERGER_PANDORA_TAU_AB_2000EVT.md
 ```
 
 Machine-readable benchmark summary:
 
 ```text
-/lhome/ific/a/airqui/FCC/trackmerger_pandora_ab/analysis/benchmark2000/
+/lhome/ific/a/airqui/FCC/archive/trackmerger/trackmerger_pandora_ab/analysis/benchmark2000/
 results/summary/benchmark_summary.json
 ```
 
