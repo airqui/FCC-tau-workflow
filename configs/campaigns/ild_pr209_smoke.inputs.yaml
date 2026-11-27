@@ -1,0 +1,17 @@
+schema_version: fcc_tau_input_manifest_v1
+campaign_id: ild_pr209_smoke
+sample: W
+sources:
+  - source_file_id: "000242385"
+    uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/stdhep/winter2023/wzp6_ee_tautau_ecm91p2/events_000242385.stdhep.gz
+    format: stdhep
+    checksum:
+      algorithm: sha256
+      value: d2ccc18ad52d7191c2351480233299256a868413f626d0862a49e61d34afbe68
+    metadata:
+      generator: WHIZARD 3.0.3
+      shower: PYTHIA6
+      production: winter2023
+      process: "e+ e- -> tau+ tau-"
+      nominal_cms_energy_gev: 91.2
+      bytes: 81507553
