@@ -46,19 +46,27 @@ class Collection(list):
         return "edm4hep::CalorimeterHitCollection" if self.calo else "other"
 
 
+def endpoint(collection_id, index):
+    oid = SimpleNamespace(collectionID=collection_id, index=index)
+    return SimpleNamespace(getObjectID=lambda: oid)
+
+
 def event():
     collections = {}
     for spec in CANONICAL_RELATIONS:
         for key in ("from_collection", "to_collection"):
             name = spec[key]
             if name not in collections:
-                oid = SimpleNamespace(collectionID=len(collections), index=0)
-                collection = Collection([SimpleNamespace(getObjectID=lambda identifier=oid: identifier)])
+                collection = Collection([endpoint(len(collections), 0)])
                 collection.calo = name == "CalorimeterHits"
                 collections[name] = collection
     for spec in CANONICAL_RELATIONS:
         start, end = (collections[spec[key]][0] for key in ("from_collection", "to_collection"))
-        link = SimpleNamespace(getFrom=lambda obj=start: obj, getTo=lambda obj=end: obj, getWeight=lambda: 1.)
+        if "inverse_of" in spec:
+            start, end = end, start
+        weight = 2. if "inverse_of" in spec else 1.
+        link = SimpleNamespace(getFrom=lambda obj=start: obj, getTo=lambda obj=end: obj,
+                               getWeight=lambda value=weight: value)
         collections[spec["name"]] = Collection([link])
         collections[spec["name"]].calo = False
     return collections, SimpleNamespace(get=collections.__getitem__, getAvailableCollections=collections.keys)
@@ -75,6 +83,17 @@ def test_relation_payload_keeps_ordinal_identity_and_flags_empty():
     assert rows[1]["relations"]["CalohitMCTruthLink"] == 1
 
 
+@pytest.mark.parametrize("inverse_name", [spec["name"] for spec in CANONICAL_RELATIONS
+                                           if "inverse_of" in spec])
+def test_persisted_inverse_orientation_is_required(inverse_name):
+    collections, frame = event()
+    assert inspect_relations([frame], 1, "W", "000123")[0]["relations"][inverse_name] == 1
+    link = collections[inverse_name][0]
+    link.getFrom, link.getTo = link.getTo, link.getFrom
+    with pytest.raises(ValueError, match=f"invalid endpoint in {inverse_name}"):
+        inspect_relations([frame], 1, "W", "000123")
+
+
 @pytest.mark.parametrize("failure", ["non-finite weight", "invalid endpoint", "missing relation", "inverse endpoints"])
 def test_relation_payload_rejects_invalid_content(failure):
     collections, frame = event()
@@ -82,11 +101,15 @@ def test_relation_payload_rejects_invalid_content(failure):
     if failure == "non-finite weight":
         link.getWeight = lambda: float("nan")
     elif failure == "invalid endpoint":
-        link.getFrom = lambda: collections["MCParticles"][0]
+        pfo_collection_id = link.getFrom().getObjectID().collectionID
+        link.getFrom = lambda: endpoint(pfo_collection_id, 99)
     elif failure == "missing relation":
         del collections["RecoMCTruthLink"]
     else:
-        collections["MCTruthRecoLink"].clear()
+        inverse = collections["MCTruthRecoLink"][0]
+        other_mc = endpoint(inverse.getTo().getObjectID().collectionID, 1)
+        collections["MCParticles"].append(other_mc)
+        inverse.getTo = lambda: other_mc
     with pytest.raises(ValueError, match=failure):
         inspect_relations([frame], 1, "W", "000123")
 
