@@ -110,7 +110,7 @@ retries.
 ## Workflow A — Generator-level tau spin
 
 Use the original raw generator records in TausFCCee. No DDSim or REC
-step is needed. The [benchmark guide](/lhome/ific/a/airqui/FCC/TausFCCee/docs/TAU_SPIN_BENCHMARK.md)
+step is needed. The [benchmark guide](https://github.com/airqui/TausFCCee/blob/integration/fcc-tau-benchmark-handover/docs/TAU_SPIN_BENCHMARK.md)
 gives the exact setup and commands. Start a separate Bash session for its
 April 8 Key4hep environment. The runner reads HepMC3 with `pyhepmc` and STDHEP
 with `pyLCIO.io.StdHepReader.StdHepReader`. It decompresses gzip input into
@@ -356,7 +356,7 @@ Aggregation runs once after the workers finish.
 
 Start with the validated historical 10k manifest and its matching interface
 receipt. The command follows the
-[v4 reproduction guide](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md).
+v4 reproduction guide (`/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md`).
 Use a fresh Bash session for the recorded analysis environment. Adjust the
 clone and writable Lustre paths for your account. The `Thu` view also
 rotates. If the recorded environment is unavailable, ask for the approved
@@ -443,9 +443,9 @@ compare unaffected table counts before reviewing the PNG. Keep association
 rules and selection definitions fixed unless the analysis explicitly
 requires a scientific change.
 
-Use the v4 [PLOT_CATALOG.md](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/PLOT_CATALOG.md),
-[PLOT_GALLERY.md](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/PLOT_GALLERY.md)
-and [REPRODUCE.md](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md).
+Use the v4 PLOT_CATALOG.md (`/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/PLOT_CATALOG.md`),
+PLOT_GALLERY.md (`/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/PLOT_GALLERY.md`)
+and REPRODUCE.md (`/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md`).
 The supplementary `Guia_FCC_tau_Phase2B_v3.pdf` explains the 57 inclusive/fiducial plot
 families using v3 angular binning. Ask the maintainer for the shared copy.
 Use it for definitions and use v4 for current figures and numerical results.

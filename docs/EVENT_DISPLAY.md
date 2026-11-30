@@ -3,7 +3,7 @@
 Use the official k4MarlinWrapper example installed by Key4hep. It reads
 EDM4hep through the wrapper's I/O and conversion layer, loads the DD4hep
 compact, and sends the event to `glced` through `DDCEDViewer`.
-[Historical display audit](/lhome/ific/a/airqui/FCC/archive/TausFCCee_pre_consolidation_active_20260902/docs/EVENT_DISPLAY_AUDIT_20260821.md#comparison-with-glced--k4marlinwrapper)
+Historical display audit (`/lhome/ific/a/airqui/FCC/archive/TausFCCee_pre_consolidation_active_20260902/docs/EVENT_DISPLAY_AUDIT_20260821.md#comparison-with-glced--k4marlinwrapper`)
 
 ## Open a validated REC file
 
