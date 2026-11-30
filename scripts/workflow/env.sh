@@ -39,7 +39,7 @@ _fcc_tau_actual_sha256=$(sha256sum "$COMPACT_FILE" | awk '{print $1}')
     echo "ERROR: unexpected geometry SHA-256: $_fcc_tau_actual_sha256" >&2
     return 1 2>/dev/null || exit 1
 }
-test -d "$ILDCONFIG_ROOT/.git" || {
+test -e "$ILDCONFIG_ROOT/.git" || {
     echo "ERROR: ILDConfig is unavailable at $ILDCONFIG_ROOT; run bootstrap_ildconfig.sh" >&2
     return 1 2>/dev/null || exit 1
 }

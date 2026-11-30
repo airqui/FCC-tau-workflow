@@ -1,0 +1,19 @@
+# Supply absolute repo_root, campaign, key4hep_setup, production_root, log_dir and queue_file.
+universe = vanilla
+executable = $(repo_root)/condor/wrappers/run_pinned_campaign_job.sh
+initialdir = $(repo_root)
+arguments = "'$(campaign)' '$(key4hep_setup)' '$(production_root)' '$(source_id)'"
+output = $(log_dir)/$(source_id).$(ClusterId).$(ProcId).out
+error  = $(log_dir)/$(source_id).$(ClusterId).$(ProcId).err
+log    = $(log_dir)/$(source_id).$(ClusterId).$(ProcId).log
+should_transfer_files = NO
+getenv = False
+environment = "FCC_TAU_RECORD_FREE_SPACE=0"
+requirements = (Arch == "X86_64") && (OpSysAndVer == "AlmaLinux9") && (FileSystemDomain == "ific.uv.es")
+# IFIC process enforcement counts launcher and pipeline processes.
+request_cpus = 8
+request_memory = 4 GB
+request_disk = 2 GB
+on_exit_hold = (ExitBySignal =?= True) || (ExitCode =!= 0)
++JobBatchName = "fcc-pythia8-20261130-official"
+queue source_id from $(queue_file)

@@ -66,7 +66,6 @@ fi
 
 RUN_START_EPOCH=$(date +%s)
 RUN_START_ISO=$(date --iso-8601=seconds)
-FREE_BEFORE=$(df -B1 --output=avail "$FCC_TAU_PRODUCTION" | awk 'NR==2 {print $1}')
 INPUT_SIZE=$(stat -c %s "$INPUT_FILE")
 {
     echo "campaign=$FCC_TAU_CAMPAIGN"
@@ -75,7 +74,10 @@ INPUT_SIZE=$(stat -c %s "$INPUT_FILE")
     echo "input_format=$INPUT_FORMAT"
     echo "requested_events=$N_EVENTS"
     echo "input_compressed_bytes=$INPUT_SIZE"
-    echo "lustre_free_before_bytes=$FREE_BEFORE"
+    if [[ ${FCC_TAU_RECORD_FREE_SPACE:-1} != 0 ]]; then
+        FREE_BEFORE=$(df -B1 --output=avail "$FCC_TAU_PRODUCTION" | awk 'NR==2 {print $1}')
+        echo "lustre_free_before_bytes=$FREE_BEFORE"
+    fi
 } > "$METRICS_FILE"
 
 WORK_DIR="$(mktemp -d "$FCC_TAU_TMP/${SAMPLE_NAME}.XXXXXX")"
@@ -156,10 +158,13 @@ printf 'reconstruction_exit_code=%d\nreconstruction_wall_seconds=%d\n' "$RECO_ST
 test -s "$REC_FILE" || fail "REC ausente o vacio: $REC_FILE" 21
 
 RUN_END_ISO=$(date --iso-8601=seconds)
-FREE_AFTER=$(df -B1 --output=avail "$FCC_TAU_PRODUCTION" | awk 'NR==2 {print $1}')
 {
     echo "end=$RUN_END_ISO"; echo "total_wall_seconds=$(( $(date +%s)-RUN_START_EPOCH ))"
-    echo "rec_bytes=$(stat -c %s "$REC_FILE")"; echo "lustre_free_after_bytes=$FREE_AFTER"
+    echo "rec_bytes=$(stat -c %s "$REC_FILE")"
+    if [[ ${FCC_TAU_RECORD_FREE_SPACE:-1} != 0 ]]; then
+        FREE_AFTER=$(df -B1 --output=avail "$FCC_TAU_PRODUCTION" | awk 'NR==2 {print $1}')
+        echo "lustre_free_after_bytes=$FREE_AFTER"
+    fi
     for suffix in AIDA.root PfoAnalysis.root; do
         product="${OUTPUT_BASE}_${suffix}"
         if test -e "$product"; then echo "${suffix%%.*}_bytes=$(stat -c %s "$product")"; else echo "${suffix%%.*}_bytes=absent"; fi

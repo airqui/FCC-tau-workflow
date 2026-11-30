@@ -1,0 +1,55 @@
+schema_version: fcc_tau_campaign_config_v1
+campaign_id: pythia8_20261130_official
+sample: P8H_20261130
+input_manifest: pythia8_20261130_official.inputs.yaml
+software:
+  key4hep_release: devkey-head-2026-11-30-el9-gcc16-opt
+  key4hep_setup: /cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Mon/x86_64-el9-gcc16-opt/setup.sh
+  setup_sha256: 212f6bd5ed782fe9da40b9ae60a5859034290a845410427aad993bc21712d15f
+  lcg_externals_manifest: /cvmfs/sft-nightlies.cern.ch/lcg/nightlies/devkey-head/Mon/LCG_externals_x86_64-el9-gcc16-opt.txt
+  lcg_externals_sha256: 36b652e2a23f48794943f4004cf59076793a17234baac7a4b08239c5c55c4ffb
+  package_revisions:
+    clupatra: c1fbe29
+    k4rectracker: 9c90094
+    marlinreco: 86516d0
+    k4geo: 8332d82
+    EDM4hep: a62cb35
+    Gaudi: bdbe774
+    DD4hep: cc15707
+    k4fwcore: d7dd2ed
+    k4marlinwrapper: 997fec8
+    podio: 8c3e20f
+    ddmarlinpandora: 097d88c
+    conformaltracking: 2c2c060
+  ildconfig_checkout: ../../../fcc-tau-dependencies/ILDConfig_official_a6f8532
+  ildconfig_commit: a6f8532be7b7283692bf48601c21b015d65ebe1b
+detector:
+  model: ILD_FCCee_v01
+  geometry_version: v01
+  compact_file: $K4GEO/FCCee/ILD_FCCee/compact/ILD_FCCee_v01/ILD_FCCee_v01.xml
+  compact_sha256: 6971c7db932873bf1051a9d250acf06a48ba1952b1f22c157f517719d39d694e
+reconstruction:
+  cms_energy_gev: 91
+  configuration: StandardConfig/production/ILDReconstruction.py
+  truth_relation_profile: standard_reco_mc_truth_link_v1
+  truth_link_generation_mode: integrated_reconstruction
+outputs:
+  root: ${FCC_TAU_PRODUCTION}
+  source_directory: '{source_file_id}'
+  product_manifest: products.yaml
+  validation_receipt: rec_relations.json
+validation:
+  required_checks:
+  - event_counts
+  - collection_inventory
+  - nonempty_relation_evidence
+  - truth_relation_endpoints
+  - finite_relation_weights
+  - inverse_relation_consistency
+  - single_relation_producer
+  - source_event_identity
+  - artifact_provenance
+  - complete_cross_source_pfo_identity
+simulation:
+  input_format: hepmc3
+  events_per_source: 1000

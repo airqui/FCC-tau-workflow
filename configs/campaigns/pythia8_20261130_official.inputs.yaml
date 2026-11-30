@@ -1,0 +1,904 @@
+schema_version: fcc_tau_input_manifest_v1
+campaign_id: pythia8_20261130_official
+sample: P8H_20261130
+sources:
+- source_file_id: '930000000'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_0.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 94baf7d59c1976f537ca81fffc2cfe0e957aac51044cc10da780c67cff20e29c
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000001'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_1.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: e2277e654dec47cc0fd460063c82fae9aebb798cdea86a28d78ea4f95b9858fa
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000002'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_2.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 210a8350f56e86051d593e0d332369b9a597d4eda80583704df2828783055038
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000003'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_3.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 1cde5d90596a027a0bdbf53bf5aceeadfd8d810446bcd4c12c0c035a38892a32
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000004'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_4.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: e0ca7ea7494924ce406b00e74688d9eedf730653715c9b2192b687b76ef1a82c
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000005'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_5.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 600b0f9fcd3c2a293e0e45dabfcc6ddeafc20a2c77d3604699434269ce009f9d
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000006'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_6.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: f202d819b83cadbf16a7352a25397a925faf943be1d05bb5265a282db191f9fd
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000007'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_7.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 34968512d4687ee2dbe8f1e4cb6604bad28a4e554e91b94b1e4647388406051f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000008'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_8.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 218b46edf97ee42ade4c6d6fb840257c4e94382e970a3f61e0445cd9f5dbaa01
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000009'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_9.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: c814d2d11aedf677cb93ea505a99c84dd0080a8a868ec868b1e2c02aba877eaa
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000010'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_10.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 0be60429023527b0076e5db84f93098347fe0533f495a4c0ae1964760cecce11
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000011'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_11.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: ac8c3cc540dc9cb1f84fc5df8e8e0aadd2e999dd21cb7fe4b3696d7f5659ac7d
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000012'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_12.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 43bc72a07cf72592bdb82c79732af8ab09c6c26413defdaa40d1f21436df6b81
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000013'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_13.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 37fe0bb26d6bac31b96670648e05814aff39d00a3bd350912f4ffe8746c456a8
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000014'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_14.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 08d7ee8e5b3e75bd20adff21c9a7c0970bb7479ee0ed320bbff02aa265248566
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000015'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_15.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: c87ae8477959635da09b25e6e663615786044c9ca02692e37d8e48d18d6d3d4a
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000016'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_16.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d5595d29dc4cab8dc9973705ce3b8b1ab6f939c36704c3650cb033a66dc01f6f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000017'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_17.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 66ae58623a7304157a21fc0831633e77f13dcb485041d5282f1b612221989d40
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000018'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_18.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 9199a3b78c20d5055486c28532587e7d40f71e6f906ceb1d488256bbfceb0ed2
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000019'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_19.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 4d2a5f6acfc937b828e12daf3b939974ee0aaf2752b83da3406f5838d012cc99
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000020'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_20.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: fc2dda54e24c50517603be27499a6fbba16d701db76ee0b0c140a3b32c78498c
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000021'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_21.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 95dffb9a103ca3431370913b8811315beaf06d09e29851b88d6f3334e097f256
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000022'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_22.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 902c79726505fd598e7cc2c506fb3b017d0868d563d17ace3541dd91b4511ec3
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000023'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_23.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: fd41a3f61b1ca34866e72f9ed0d9d49555b2e002450ab5eb5087469b26ab06a2
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000024'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_24.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 65529aa9ef659b4ea3f16350f67dbe291779bc34abbd7df758fdfe418c4f4da2
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000025'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_25.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d103b380f431d84ed81d0baca96d29d5699c2ea62b173991c9477368ab3443f7
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000026'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_26.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: de6a5fb9e55eca7d9d0a8267fb5bba68f118c4cad56cb09718359679853018d5
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000027'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_27.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 656fbcd37baaa9f6ec9c33bfa5c9dc37cdff1a09faed362a14fc061f331a9fd2
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000028'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_28.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 625e2f6b0f0a4ae25b301e7c43136aff0cdc09439fec05ae5d7fb4b72f5b7cfb
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000029'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_29.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 9350efedb9bdf69aaa5be464e9b2eff948339773c1f8e3972c16a655ddfd87c8
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000030'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_30.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: b65d6647b2d63e731d5c70e15cf486544a838506eb6b7838b46d9f6fad275381
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000031'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_31.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 176a70e44500ff497b1e29e4e18ca504e7690c923aaff2e1ae0155ddfe23fd5b
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000032'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_32.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 267a703a9f446238a548db600664403c5050f3ce3ab005f6664d67c2ae24dd2e
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000033'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_33.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d334be6456d66c2638417899f57159b143bab51c56314ec6f75ec77ae53e3d13
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000034'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_34.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 9939b4118aa510332fab569a6ff6b8f872f9bbee305c3048d4dbc563a2560c91
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000035'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_35.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 09fd522f5b4b83effd919757330a3e435db36dcbc192391f8873643930761dee
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000036'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_36.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: e15d3222e30aaa54c4ee720c7cc97495fc5a878f1ed200f3aada1f96435ac07f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000037'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_37.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 05c434b887404d82f5fdc4d57a353d092024d91c854b531734f1c38db19af145
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000038'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_38.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: ce93f0b24d3137b2b82adf2df17f60fed943db04a481f9b0895f398c969dd570
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000039'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_39.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 81be205190a1312078c41ec34e1fbaecd8bafaa25dc51bb92fa371d8667d43f4
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000040'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_40.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: afcde0d8f45458f4167444ded2c66cd01f81a83c7f11bc9f244d1b9c009da816
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000041'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_41.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d984ae7b298a30b17f15dbe8064d259bc8294c77485797e750ec168651dde268
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000042'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_42.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 66f95635b790442e7880682521148dffcb50aa96960fbbe5117db63cc4c35177
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000043'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_43.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 0aaa26a3111f15a50789829bd1397b080240d8b326952c1b99402c15ac971a5b
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000044'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_44.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 23df221ea5aa47b137deccb91bca2735a99c9ed09dfc2186bc51e0f511383307
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000045'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_45.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: a81dad49531a74656dc80b3c46e118e4560716729259bf454f0527d9453e1cfd
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000046'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_46.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: ac24c764433ac9338c003751b2862797a44ab6bbd78f4e59fe919bc33efd1840
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000047'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_47.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 7a036124fdce1c95ce7ba96db03906e70343af4596184465c301259b9f02a09d
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000048'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_48.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: f57187e5064cd4bc0f0e88b24a4ddfe9f008c607319ea36ed0d39c12c69233bf
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000049'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_49.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: de51352e8117a8a02c3b2e94c2a57eb555c413657d19bdf0ad743fc7f8dc524f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000050'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_50.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d2b9e906373b2a86017f0daf079698ee7919bc48eb8a5953c79da5a64502a183
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000051'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_51.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 2d0bdfa053fd335d57c96bdb23bddad69b7f06decf49bb4ee712a5cb2fd6e487
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000052'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_52.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 5c1ae3e3fe8f4588e87fb3511f64945ad11f51c55e1dac381f83ccfb27fb6112
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000053'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_53.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 8b6b32fa950a96dc92548f4f77806df997071ecf7960893f93db1b7db41f77c2
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000054'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_54.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 11a910ed93fab278299444fc4d443ada3ec87889120fe5b009ccf556b5329451
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000055'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_55.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: bb3c50cf2436872827317161e5f62e7c176c090cb244e882070430b357637086
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000056'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_56.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: b5c22b926187994502e23d7d8a22884caa3bda51da46a0c824ce6a0b2bc8bcf2
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000057'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_57.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 8ca218c6f6e0ac1a0325b2122a97c73c8e5e22e8d59a44b5da9b8ad62d892724
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000058'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_58.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: e446f02118981742b1b9d37d05e6d19d94e3997a9d20098d92743a6774918ed1
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000059'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_59.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: e0ca0ae6bf413ea1492b43b4176c7741e9366f832da92cd9a60825f1e98526af
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000060'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_60.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 731d51f471fc142b36f2338c32c092f14019be0dc8d76163b4cdb0fca3bc660f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000061'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_61.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 09d56aaa67d11803d2799402accbc83557382ab891fec87692d7058e966c9c52
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000062'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_62.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 4a0f57a242a220ac6f93584a56190cc43408280d85f1a3d9e39f7a05cc2400de
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000063'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_63.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 7472bdd1e821988b302044571ee46d263893f3e3b105394dafd28a01b184b00d
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000064'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_64.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d334f213325529619a884c75672f8182d6a91090e0e282194edc5a0f2e19b8b3
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000065'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_65.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 6a115cd9a05ac28c7543f8e8384df06ddab37b791dfb3682c1bc8dd59bcb8a33
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000066'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_66.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 32b107a4b679a0b37cf2360f2bbb65cd809d354ec916c02c88aaca76db9c6220
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000067'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_67.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 667dbd4ad49f0abefc8955c12521b0ab7fb37e1647fe64d199a71e4d23c40408
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000068'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_68.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 9190b7cdbaae9db272accd9f65ae644ef426081d7331c39399b7dc94b14345a3
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000069'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_69.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: ae8c602ca9a0c422b7840719e7f87e1040b82cb95496917e21bb3d6c7dcf6ada
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000070'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_70.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 55923a642f414408ead0831a237d2079f2a6e904272a19fca51093e3b438c077
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000071'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_71.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 01291ee0de6fb8ebbb4dd56e28fabc1b74a2a730b18b58fd50dc7447f6bfeb31
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000072'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_72.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 88bf473e5963cd7ed8d97c1efc680cb1a288e52f92a9bfa73e9072234e8a04ad
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000073'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_73.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 524f188d76f349063203c71ad27a8a32e3ae5ea7e7194a65da0e5f46935f429f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000074'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_74.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 7406e0416f14bd56babe341a6120a4522570a38488416b755ca3340b980522a0
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000075'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_75.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 980ceb27704a5807a16c605e506435ec9f1dbb7a2d70fe0f2db44761af7169d3
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000076'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_76.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 3b006a565a2d48e539ef53a1e7cb0dc6448f41741ffd8671bf0bdece75ec73f4
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000077'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_77.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 4cef6d961df016c72f170ae4323d55bd77e56d48587302c9de8ad187b99a35af
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000078'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_78.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 42516fb78d90638269656bf2f4f75ca61b8e317f796ad23d931da55c0ebc0259
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000079'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_79.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: c4b28827b85cf1996e953ed6c6ce641d41fdfe94b54fbe04317620ee9d4d21f4
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000080'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_80.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: b311fce26111b15f3873e8e2ae93a88b8e5d1b8001e24c1ceb5a8c9631f732f9
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000081'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_81.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 97c06dca245e19775a88e2ed869279f43e447480ea54f11c4f973ddb490bbc1c
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000082'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_82.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d5a4bc8f4e0e3dffec46afdbe4ae5eef23c6e8f6b22e6e7f2ac135092a682904
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000083'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_83.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 89f2228da89ddce700771f2d136b9b920fde4766f31f7bd0a661c07c801308ef
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000084'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_84.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: d694aa513a6739fff63621439c153f62b3f8aa0ee9da09afa91c9406de09209d
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000085'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_85.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: e4e7c3d95e31c9a322505323676efa78b015de909da1e52d5900af999b2e4085
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000086'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_86.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 8ccf44791ca69fa1194ffd9398d44d8e4777884c826df1a10f224cf3efac7f7b
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000087'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_87.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 458c74e2ffe079cc58927fac62c2f035a740c2d428696bc6f510ed65ea547d06
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000088'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_88.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 40dfdfc0a5f5df676c087d6d3b6e52e38576b290281d128052bdf6f395e7d823
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000089'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_89.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: af4acc88c248f4a7cc54acb0a2737a43f824a41ee6199e462d55732c0b5f82e6
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000090'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_90.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: f4e4eec7619071cb71bb2d710f04f0d0a08feda24cfa2d883e98de2100b61ff9
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000091'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_91.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 4c7a64c2a7d4c7751eeccda68416ba771aa882798485776165b499c50924e9e7
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000092'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_92.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: b202c849ac27d1b040afc63f1618d7d439f7713bfa2adc2ebb330952b78d9b77
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000093'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_93.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 75d0023e1c79ffdf194e6d0441f3437affa28c725a06881d072eebe954fe4ed6
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000094'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_94.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: a1b059b0e2d1a94b4e854ad29b9091e14b0ca9d9c5eee7b438876df20edf3deb
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000095'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_95.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 5afc92b371eb9adbc0939ddb4a053cad9f406b742f9bd3b1132a58672e1f7ccc
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000096'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_96.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 75480cee12198080038f475468bb7faff96e39bffa037aa65568dd56d02e9561
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000097'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_97.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 78595a4e720304adce8404d7c9efb6aa699d4503f443e9c9da14c6e06f74418f
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000098'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_98.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: 92169c8a8c55a58738cda11e1cc1bb24f7a00e501b00659340cb046b222631e5
+  metadata:
+    generator: standalone PYTHIA8 20261130
+- source_file_id: '930000099'
+  uri: /lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc/out_99.hepmc
+  format: hepmc3
+  event_count: 1000
+  checksum:
+    algorithm: sha256
+    value: c4081549541742f85c11b9350b9c274e33cdbc47573bb06116ffd90b3e35b87b
+  metadata:
+    generator: standalone PYTHIA8 20261130
