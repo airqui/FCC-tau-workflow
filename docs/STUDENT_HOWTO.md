@@ -1,0 +1,478 @@
+# FCC-tau student HOW-TO at IFIC
+
+Choose an activity after cloning both repositories.
+
+- **Generator physics.** [Study tau spin in raw records](#workflow-a--generator-level-tau-spin) with TausFCCee.
+- **Detector production.** [Run DDSim and official ILD reconstruction](#6-configure-a-student-campaign-on-lustre), then extract assignments and publish canonical V2 with FCC-tau-workflow.
+- **Event inspection.** [Open an existing REC file in GLCED](EVENT_DISPLAY.md) with the official Key4hep example.
+- **Reconstructed-particle analysis.** [Run Phase 2B_v4](#12-run-the-phase-2b_v4-catalogue) with TausFCCee. Use the validated 10k reference to skip production.
+
+The repositories exchange data through canonical V2. FCC-tau-workflow owns
+production and assignment definitions. TausFCCee owns generator and
+reconstructed-particle physics, plots, and numerical tables.
+
+## 1. Clone the repositories
+
+Open a Bash session on the IFIC submit host with GitHub SSH access. Choose an
+empty workspace for code. Keep scientific outputs on Lustre.
+
+```bash
+workspace="$HOME/fcc-tau-student"
+branch=integration/fcc-tau-benchmark-handover
+mkdir "$workspace"
+cd "$workspace"
+git clone --branch "$branch" git@github.com:airqui/FCC-tau-workflow.git
+git clone --branch "$branch" git@github.com:airqui/TausFCCee.git
+workflow="$workspace/FCC-tau-workflow"
+analysis="$workspace/TausFCCee"
+for repo in "$workflow" "$analysis"; do
+  git -C "$repo" remote -v
+  git -C "$repo" branch --show-current
+  git -C "$repo" rev-parse HEAD
+done
+```
+
+Use the published handover revisions supplied by the maintainer. As of this
+first pass, the local handover branch has no corresponding fetched
+`origin` ref in either checkout. The official Condor template and wrapper,
+November 30 campaign YAMLs, V2 publisher and TausFCCee
+Phase 2B_v4 code require publication. The workflow also needs
+the worktree support in the local `scripts/workflow/env.sh`. If cloning the
+branch fails or an entry point is missing, ask for the published revision.
+The shared campaign snapshots below identify the production files, while the
+validated plot output identifies the analysis code via `PROVENANCE.json`.
+
+## 2. Source Key4hep
+
+The November 30, 2026 production uses the following IFIC CVMFS view. Source it
+in each new production shell.
+
+```bash
+setup=/cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Mon/x86_64-el9-gcc16-opt/setup.sh
+source "$setup"
+export PYTHONPATH="$workflow/src${PYTHONPATH:+:$PYTHONPATH}"
+command -v ddsim k4run
+```
+
+The weekday view rotates. The profile pins the setup and LCG externals
+checksums plus the installed package revisions. Treat a pin mismatch as a
+stop condition. See [Software updates](SOFTWARE_UPDATES.md) for selecting
+and qualifying a new build for a separate campaign. Key4hep supplies the
+event-processing tools and Python bindings.
+
+## 3. Access official ILDConfig
+
+ILDConfig is a separate upstream repository. Use the shared, clean checkout
+of the official PR #209 merge at IFIC.
+
+```bash
+ildconfig=/lhome/ific/a/airqui/FCC/fcc-tau-dependencies/ILDConfig_official_a6f8532
+git -C "$ildconfig" rev-parse HEAD
+git -C "$ildconfig" status --short
+```
+
+Expect commit `a6f8532be7b7283692bf48601c21b015d65ebe1b` and empty status.
+`StandardConfig/production` contains `ddsim_steer.py` and
+`ILDReconstruction.py`.
+
+## 4. Select the detector
+
+For this example, keep `detector.model: ILD_FCCee_v01`,
+`geometry_version: v01`, and the compact path and checksum from the profile.
+The launcher expands `$K4GEO` to the pinned k4geo installation and checks the
+same compact for SIM and REC.
+
+```bash
+compact="$K4GEO/FCCee/ILD_FCCee/compact/ILD_FCCee_v01/ILD_FCCee_v01.xml"
+sha256sum "$compact"
+```
+
+The November 30 compact SHA-256 is
+`6971c7db932873bf1051a9d250acf06a48ba1952b1f22c157f517719d39d694e`.
+Record the model, compact path, checksum, and k4geo revision together.
+
+## 5. Select generator inputs
+
+Use an existing dataset under
+`/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/`. The current PYTHIA8
+example uses `p8/20261130/hepmc/out_0.hepmc` through `out_99.hepmc`. The
+manifest records 1,000 events per file, mapping file index `i` to source ID
+`930000000 + i`. Start with `930000000`.
+
+The input manifest records a source's string ID, URI, format, event count
+and SHA-256. Use `hepmc3` for ASCII `.hepmc` or `.hepmc3` and `stdhep`
+for `.stdhep` or `.stdhep.gz`. The launcher passes HepMC3 directly to DDSim
+and decompresses gzip STDHEP in scratch. For a different sample, assign
+distinct nine-digit source IDs for the association extractors, match the
+sample label and campaign ID in both YAMLs, and keep the IDs stable across
+retries.
+
+## Workflow A — Generator-level tau spin
+
+Use the original raw generator records in TausFCCee. No DDSim or REC
+step is needed. The [benchmark guide](/lhome/ific/a/airqui/FCC/TausFCCee/docs/TAU_SPIN_BENCHMARK.md)
+gives the exact setup and commands. Start a separate Bash session for its
+April 8 Key4hep environment. The runner reads HepMC3 with `pyhepmc` and STDHEP
+with `pyLCIO.io.StdHepReader.StdHepReader`. It decompresses gzip input into
+temporary storage.
+
+| CLI label | Frozen raw input | Events |
+| --- | --- | ---: |
+| `KKMC` | KKMCee + TAUOLA under `/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/KKMCee/20261019/` | 120,000 |
+| `P8` | Standalone PYTHIA8 under `/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/samples_pythia_20260909/hepmc/` | 10,000 |
+| `W` | WHIZARD + PYTHIA6, `/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/stdhep/winter2023/wzp6_ee_tautau_ecm91p2/events_000242385.stdhep.gz` | 100,000 |
+
+Start with the guide's `summarize` command on the three retained JSONs to
+generate six CSVs and four PNGs without rereading the raw samples. For a
+full replay, run the guide's `sample` commands, then point `summarize` at
+your own JSONs in a fresh Lustre directory. The benchmark uses the September
+standalone PYTHIA8 sample.
+
+Read the pi and rho angular plots separately, inspect their inclusive
+agreement and then read the combined likelihood. The production angle
+uses the incoming electron and terminal tau-minus in the tau-pair rest
+frame. The longitudinal axis and the pion and rho polarimeters are
+compared in the tau rest frame. These observables test whether decay
+products preserve spin information, even when tau production kinematics
+look reasonable. The historical WHIZARD+PYTHIA6 sample differs
+significantly from KKMCee+TAUOLA, especially for rho and the combined fit.
+The plotted intervals are statistical.
+
+In TausFCCee, `modules/fcc_tau_spin.py` defines `polarimetric_pi_nu()`,
+`polarimetric_rho_nu()`, `boost_four_vector()`, `cos_theta_tau_minus()`,
+`tau_minus_longitudinal_axis_in_rest()` and `fit_longitudinal_polarization()`.
+In `scripts/analysis/benchmark_tau_spin_raw_three_mc.py`, follow
+`raw_events()`, `analyze_sample()` and `fit_payload()`. Outputs are built
+by `summarize()`, `write_csv()`, `plot_channels()` and `plot_inclusive()`.
+The benchmark guide lists the focused spin, rho, likelihood and adapter
+tests. Future work could study the longitudinal correlation `C_LL` in
+pi–pi, pi–rho, rho–pi and rho–rho decays under a separate scientific definition.
+
+## 6. Configure a student campaign on Lustre
+
+Set `STUDENT_LUSTRE` to an existing Lustre directory writable by your IFIC
+account. The example copies the actual November 30 profile and input
+manifest from the [production provenance](/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/PROVENANCE.yaml)
+into your own directory. Leave the shared production unchanged.
+
+```bash
+STUDENT_LUSTRE="/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/students/$USER"
+reference=/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130
+test -d "$STUDENT_LUSTRE" && test -w "$STUDENT_LUSTRE"
+run=$(mktemp -d "$STUDENT_LUSTRE/fcc-tau-howto.XXXXXXXX")
+profile="$run/pythia8_20261130_official.yaml"
+cp "$reference/provenance/pythia8_20261130_official.yaml" "$profile"
+cp "$reference/provenance/pythia8_20261130_official.inputs.yaml" "$run/"
+sed -i -e "s|^  ildconfig_checkout: .*|  ildconfig_checkout: $ildconfig|" \
+  -e 's/^  events_per_source: 1000$/  events_per_source: 15/' "$profile"
+export FCC_TAU_PRODUCTION="$run/local"
+mkdir "$FCC_TAU_PRODUCTION"
+source_id=930000000
+```
+
+The example student path needs to exist before running the commands. The
+copied YAML references the copied input manifest by filename. Under
+`software`, keep the Key4hep and ILDConfig pins. Under `detector` and
+`reconstruction`, keep the compact, official ILD steering and integrated
+standard truth-link profile together. `simulation.events_per_source` is
+the per-file event limit. `outputs.root` reads
+`${FCC_TAU_PRODUCTION}`; keep `{source_file_id}` in
+`outputs.source_directory`. See the
+[campaign reference](RECONSTRUCTION_CHAIN.md#configure-a-campaign-and-preflight-a-pilot)
+for the supported fields.
+
+## 7. Preflight and run DDSim
+
+The preflight checks the software, input hash and unique output mapping.
+Run it from the workflow clone, then choose local production or the
+[Condor route](#11-run-with-htcondor).
+
+```bash
+cd "$workflow"
+python -B scripts/workflow/run_pinned_campaign.py "$profile" --source-id "$source_id"
+# Optional local processing after preflight passes
+python -B scripts/workflow/run_pinned_campaign.py "$profile" --source-id "$source_id" --run
+```
+
+`--run` executes DDSim, REC and canonical REC validation in sequence. It
+writes `$FCC_TAU_PRODUCTION/$source_id/outputs/out_0/out_0_SIM.edm4hep.root`
+and logs under `$FCC_TAU_PRODUCTION/$source_id/logs/out_0/`. Use a fresh
+source directory. The launcher rejects an existing one.
+
+## 8. Read the ILD reconstruction outputs
+
+The official FCC-ee steering runs Clupatra for TPC+SET tracking and
+Conformal Tracking for silicon. The official TrackMerger combines those tracks
+and the refitter produces `MarlinTrkTracks` for Pandora. RecoMCTruthLinker
+runs after Pandora. The matching REC filename ends in
+`_REC.edm4hep.root`. Check `rec_relations.json` for a passing receipt and
+the SIM and REC checksums.
+
+Downstream analysis uses `MCParticles` for stored truth, `PandoraPFOs`
+for reconstructed particles, and `RecoMCTruthLink` for PFO-to-MC candidate
+links. The REC validator also checks the supporting inverse, track, cluster
+and calorimeter-hit relations.
+
+For visual debugging, follow the [GLCED exercise](EVENT_DISPLAY.md) on a
+validated REC file. Run `glced` in an X11 session and use `k4run` with
+`$K4MARLINWRAPPER/examples/event_display.py` to read the event and send
+it to the viewer. The example comes from the pinned Key4hep environment.
+
+## 9. Extract MC–PFO associations
+
+A PFO may have several MC contributors. L_direct selects an immediate
+contributor under the frozen rule. L_ancestor follows that contributor to
+its nearest unique selected generator ancestor when resolved. Phase 2B_v4
+uses **L_ancestor** for physics plots. Preserve L_direct as the upstream
+assignment input and part of the canonical contract.
+
+The Condor wrapper runs both extractors automatically. After a successful
+local run from step 7, use these commands in the workflow clone. Keep
+`events` equal to the validated count in `rec_relations.json`.
+
+```bash
+src="$FCC_TAU_PRODUCTION/$source_id"
+rec="$src/outputs/out_0/out_0_REC.edm4hep.root"
+direct="$src/L_direct"
+ancestor="$src/L_ancestor"
+events=15
+mkdir "$direct" "$ancestor"
+python -B scripts/workflow/extract_truthlink_assignments.py \
+  --source-rec "$rec" --linked-rec "$rec" --source-file-id "$source_id" \
+  --relation-collection RecoMCTruthLink --expected-events "$events" \
+  --assignment-output "$direct/assignments.parquet" \
+  --candidate-output "$direct/candidates.parquet" \
+  --summary-output "$direct/extraction_summary.json" --checksum-linked-rec
+python -B scripts/workflow/extract_lancestor_assignments.py \
+  --source-rec "$rec" --sample P8H_20261130 --source-file-id "$source_id" \
+  --expected-events "$events" --direct-assignment "$direct/assignments.parquet" \
+  --ancestor-output "$ancestor/assignments.parquet" --summary-output "$ancestor/summary.json"
+```
+
+## 10. Publish and validate canonical V2
+
+A source manifest describes one validated input and its products. The
+aggregate manifest lists one entry per successful source. Event keys are
+`(sample, source_file_id, event_in_file)`. PFO keys add `pfo_index`.
+The event index starts at zero in each source and is independent of the EDM
+event header. Keep zero-PFO events in the event inventory and receipts. They
+contribute no PFO rows.
+
+For the shared November 30 production, the campaign maintainer follows the
+[Lustre runbook](/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/README.md).
+Its `bash validate.sh 10k` and `bash validate.sh 100k` entry points publish
+source and aggregate products after the corresponding jobs and any required
+transfer have succeeded. Those entry points are campaign-specific.
+
+For a student campaign, use the reusable publisher after each selected
+source passes REC and both extractors. For batch outputs, first export
+`FCC_TAU_PRODUCTION="$batch"`. Repeat `--source-id` for each successful
+source in that root. Use a fresh publication directory.
+
+```bash
+cd "$workflow"
+published="$FCC_TAU_PRODUCTION/manifests"
+python -B scripts/workflow/publish_campaign_products.py "$profile" \
+  --production-root "$FCC_TAU_PRODUCTION" --source-id "$source_id" \
+  --output-dir "$published"
+manifest="$published/products.yaml"
+python -B scripts/validation/validate_contracts.py --product-manifest "$manifest"
+```
+
+The publisher validates input and output provenance, artifact hashes, REC
+collections and the complete assignment inventory against the frozen rules.
+It writes source manifests under `manifests/<source_id>/` and the aggregate
+and `interface_validation.json` at the publication root.
+
+The contract check verifies the schema and referenced product identities.
+Use the maintained TausFCCee consumer to check the full PFO joins. Set
+`manifest` to the absolute aggregate manifest path.
+
+```bash
+cd "$analysis"
+python -B - "$manifest" <<'PY'
+import sys
+from modules.fcc_mc_comparison import load_sample
+from modules.fcc_workflow_interface import load_product_manifest
+
+path = sys.argv[1]
+manifest = load_product_manifest(path)
+products = manifest["products"]
+sample = manifest["sample"]
+load_sample(dict(
+    adapter="workflow_manifest", manifest=path, internal_name=sample,
+    presentation_label=sample, expected_events=sum(p["event_count"] for p in products),
+    include_source_ids=[p["source_file_id"] for p in products],
+    association_methods=["Lancestor"], collect_tau_topology=False,
+))
+print("Canonical V2 joins passed")
+PY
+```
+
+The v4 runner also verifies the manifest and its receipt and checks REC
+coverage and zero-PFO event identities before plotting.
+
+## 11. Run with HTCondor
+
+Use the official one-source-per-job wrapper on the IFIC submit host. For a
+batch exercise, use a fresh Lustre directory even if the local smoke run
+already completed. The template requests eight CPUs, 4 GiB of memory, and
+2 GiB of scratch per job. IFIC counts pipeline helper processes in its CPU
+policy. Condor controls scheduling.
+
+```bash
+batch=$(mktemp -d "$run/batch.XXXXXXXX")
+mkdir "$batch/condor-log"
+printf '%s\n' "$source_id" > "$batch/sources.txt"
+cd "$workflow"
+args=(-append "repo_root=$workflow" -append "campaign=$profile"
+      -append "key4hep_setup=$setup" -append "production_root=$batch"
+      -append "log_dir=$batch/condor-log" -append "queue_file=$batch/sources.txt"
+      "$workflow/condor/templates/pythia8_20261130_official.sub")
+condor_submit -dry-run "$batch/condor-log/dry-run.classads" "${args[@]}"
+# Submit only after inspecting the ClassAds.
+condor_submit "${args[@]}"
+```
+
+Record the returned cluster ID. For an individual job, use its cluster and
+process ID separated by a dot.
+
+```bash
+cluster=YOUR_CLUSTER_ID
+job="$cluster.0"
+condor_q "$cluster"
+condor_q "$job" -af JobStatus HoldReason
+condor_history "$job" -limit 1 -af JobStatus ExitBySignal ExitCode
+```
+
+Look in `condor-log/<source>.<cluster>.<proc>.{out,err,log}` and the source
+stage logs. Preserve failed outputs and diagnose the first error. Retry only
+affected sources with a reduced queue and fresh output root. If REC already
+passed, reuse it for failed extraction in fresh assignment paths. Select
+one passing artifact set per source, then resume publication from step 10.
+Aggregation runs once after the workers finish.
+
+## 12. Run the Phase 2B_v4 catalogue
+
+Start with the validated historical 10k manifest and its matching interface
+receipt. The command follows the
+[v4 reproduction guide](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md).
+Use a fresh Bash session for the recorded analysis environment. Adjust the
+clone and writable Lustre paths for your account. The `Thu` view also
+rotates. If the recorded environment is unavailable, ask for the approved
+analysis setup.
+
+```bash
+analysis="$HOME/fcc-tau-student/TausFCCee"
+STUDENT_LUSTRE="/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/students/$USER"
+cd "$analysis"
+source /cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Thu/x86_64-el9-gcc16-opt/setup.sh
+reference10k=/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35
+v4="$reference10k/analysis/phase2b_v4"
+replay=$(mktemp -d "$STUDENT_LUSTRE/phase2b-v4.XXXXXXXX")
+mkdir "$replay/matplotlib"
+config="$v4/CONFIG.yaml"
+MPLCONFIGDIR="$replay/matplotlib" XDG_CACHE_HOME="$replay" \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python -B scripts/analysis/run_phase2b_catalogue.py \
+    --config "$config" \
+    --manifest "$reference10k/manifests/products.yaml" \
+    --interface-receipt "$reference10k/manifests/interface_validation.json" \
+    --output-dir "$replay/catalogue"
+```
+
+The reference v4 publication contains 57 inclusive and 57 fiducial PNGs,
+84 CSV tables and eight Parquet datasets. The YAML
+controls the observables' binning and cut thresholds. `selections.inclusive`
+is uncut. The reference fiducial selection uses strict `p > 1 GeV` and
+`|cos θ| < 0.95`. The catalogue covers selected MC and Pandora PFO
+kinematics, L_ancestor matching and response, photon origin, Pandora-type
+efficiency and purity, and terminal tau decay categories and daughters.
+
+## 13. Reuse a validated production
+
+The historical 10k above is the starting point for plotting, changing cuts,
+and checking analysis modifications. It already includes a final canonical
+V2 manifest and matching interface receipt. Start there whenever you
+only need plots.
+
+For the November 30 production, look for
+`validation_100k/products.yaml` and the paired receipt under
+`/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/` after publication.
+The presence of REC files alone does not establish 100k validation. Use a
+passing receipt supplied by the publisher. The v4 runner accepts both the
+historical receipt and the Lustre writer's equivalent fields, and checks
+the exact manifest checksum, sample, source totals and zero-PFO identities.
+
+## Developing and extending TausFCCee analyses
+
+Find the data stage that owns your change before editing the renderer.
+These paths are relative to the TausFCCee clone unless marked otherwise.
+
+| Task | Implementation |
+| --- | --- |
+| Start the catalogue | `scripts/analysis/run_phase2b_catalogue.py`, `main()` and `load_config()`. A v4 YAML dispatches to `run_refinement()` in `scripts/analysis/run_phase2b_refinement.py`. |
+| Load V2 and bind assignments | `modules/fcc_workflow_interface.py`, `load_product_manifest()` and `read_association_table()`. `scripts/analysis/run_phase2a_performance.py`, `per_event_assignments()`, checks source IDs, sample, REC path and PFO keys. |
+| Select MC and PFOs | `run_phase2a_performance.py`, `collect()`, reads `MCParticles` and `PandoraPFOs`. `modules/fcc_truth_definitions.py`, `selected_truth_particle()`, applies the selected generator truth definition. `RefinementInventory.event()` records truth and PFO observables; `tau_rows()` in the Phase 2A script builds terminal tau rows. |
+| Assign and match | In FCC-tau-workflow, `scripts/workflow/extract_lancestor_assignments.py` uses `assign_selected_ancestor()` in `src/fcc_tau_workflow/truthlink_ancestor_assignment.py`. In TausFCCee, `collect()` groups by ancestor; `modules/fcc_mc_comparison.py`, `strict_outcome()`, ranks representatives. Exclusive response requires a single linked PFO plus the charge or photon-type checks in `collect()`. |
+| Classify photons | `run_phase2b_refinement.py`, `RefinementInventory.event()` and `classify_photon()`, derive and record origin using `descriptive_photon_origin()` and `photon_origin_v1()` from `modules/fcc_truth_definitions.py`. |
+| Apply cuts and bin observables | `configs/analysis/fcc_performance_catalogue_v4.yaml` or the supplied `CONFIG.yaml` sets `selections`, `bins` and `response`. `selection_specs()`, `accepted()`, and `selection_tables()` in `run_phase2b_refinement.py` validate and apply cuts. The same file builds origin and residual tables; `modules/fcc_catalogue_v3.py`, `pandora_matrices()`, builds efficiency and purity inputs. |
+| Review matching efficiencies, response and tau decays | `matching_tables()` and `response_row()` in `run_phase2a_performance.py` build efficiencies and response quantities. `binned_matches()` and `residual_tables()` in `run_phase2b_refinement.py` summarize them. `modules/fcc_mc_comparison.py`, `classify_terminal_tau()`, classifies decays. `tau_rows()` records charged and neutral kaon tree flags, and the refinement runner's `v3_tables()` summarizes their exclusive categories. |
+| Write numbers and PNGs | `run_phase2b_catalogue.py`, `write_outputs()`, writes CSV summaries and Parquet data. `modules/fcc_performance_refinement_plots.py`, `render_refinement()`, generates PNGs from tables and registers figures for `write_documents()`. |
+
+For a configuration-only change, copy the v4 YAML to your work directory
+and adjust a cut, bin edge or display range already read by the runner. For
+example, change the fiducial momentum threshold from 1 to 1.5 GeV.
+
+```bash
+cp "$v4/CONFIG.yaml" "$replay/fiducial-p1p5.yaml"
+sed -i 's/^    p_min_gev: 1\.0$/    p_min_gev: 1.5/' "$replay/fiducial-p1p5.yaml"
+```
+
+Repeat step 12 with `--config "$replay/fiducial-p1p5.yaml"` and
+`--output-dir "$replay/catalogue-p1p5"`. Compare the inclusive tables with
+the baseline and check the fiducial counts, thresholds and PASS status in
+`OUTPUT_VALIDATION.json`. This uses the existing 10k events throughout.
+
+For a new observable, add it where the event inventory is built, define its
+units and selected population, and make a numerical table before adding a
+figure. For a new rendering of an existing table, keep the changes in the
+plot module and register the figure with the appropriate catalogue entry.
+Use the same validated manifest and receipt, a fresh output directory, and
+compare unaffected table counts before reviewing the PNG. Keep association
+rules and selection definitions fixed unless the analysis explicitly
+requires a scientific change.
+
+Use the v4 [PLOT_CATALOG.md](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/PLOT_CATALOG.md),
+[PLOT_GALLERY.md](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/PLOT_GALLERY.md)
+and [REPRODUCE.md](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md).
+The supplementary `Guia_FCC_tau_Phase2B_v3.pdf` explains the 57 inclusive/fiducial plot
+families using v3 angular binning. Ask the maintainer for the shared copy.
+Use it for definitions and use v4 for current figures and numerical results.
+The catalogue runner produces the plots, tables and Markdown guides.
+
+## Software updates and troubleshooting
+
+- Follow [Software updates](SOFTWARE_UPDATES.md) for a separate pinned stack
+  and geometry. Keep the production pins and qualify updates in a new scope.
+- Check the first failing stage in the source logs. The
+  [workflow troubleshooting guide](TROUBLESHOOTING.md) covers stage failures.
+- Check that the receipt belongs to the exact aggregate manifest before
+  investigating analysis results.
+- For X11, collection or geometry issues, see [glced troubleshooting](EVENT_DISPLAY.md#troubleshoot).
+
+## Independent trial checklist
+
+- Start from fresh clones at the published handover revisions.
+- Source the recorded Key4hep setup and check the shared official ILDConfig.
+- Copy the campaign and input YAMLs, choose a writable student Lustre root
+  and pass the source preflight.
+- Dry-run the one-source Condor example. Optionally run a very short local
+  SIM/REC exercise in a fresh root. A tiny sample can leave a required
+  relation empty and fail production validation; keep the receipt and logs.
+- Use the existing historical 10k V2 manifest and matching receipt for the
+  v4 plots. Check the inclusive and fiducial outputs and validation report.
+- Replay spin from the retained JSONs and open one existing event in GLCED
+  with the official k4MarlinWrapper example.
+- Report missing checkout files, expired software pins, incompatible
+  receipts or undocumented steps before changing the workflow.

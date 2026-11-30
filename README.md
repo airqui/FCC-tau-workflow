@@ -11,12 +11,21 @@ contract.
 
 The linker records candidate contributors; L_direct selects an immediate contributor and L_ancestor maps it to nearest unique selected generator provenance.
 
-The validated environment is Key4hep `2026-08-21`, detector
+The historical chain uses Key4hep `2026-08-21`, detector
 `ILD_FCCee_v01`, and ILDConfig commit
 `279b180a88597e45dfaf84f35d1b8b5358300079`.
 
 ## Start here
 
+- [Student HOW-TO at IFIC](docs/STUDENT_HOWTO.md) covers the official ILD
+  workflow from fresh clones through the TausFCCee plot catalogue.
+- [Generator-level tau spin](docs/STUDENT_HOWTO.md#workflow-a--generator-level-tau-spin)
+  starts from the raw generator samples.
+- [Event display with glced](docs/EVENT_DISPLAY.md) uses existing SIM and REC files.
+- [Software updates](docs/SOFTWARE_UPDATES.md) explains how to qualify
+  and pin a Key4hep and ILDConfig update.
+- [Handover publication checklist](docs/STUDENT_HANDOVER_PUBLICATION.md)
+  records the source files and external dependencies for the independent trial.
 - [Quick start](docs/QUICKSTART.md): one-file golden path and safe checks.
 - [Reconstruction chain](docs/RECONSTRUCTION_CHAIN.md): frozen SIM/REC setup,
   validation, and the two truth-link production modes.
