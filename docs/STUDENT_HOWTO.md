@@ -106,41 +106,57 @@ retries.
 
 ## Workflow A — Generator-level tau spin
 
-Use the original raw generator records in TausFCCee. No DDSim or REC
-step is needed. The [benchmark guide](https://github.com/airqui/TausFCCee/blob/integration/fcc-tau-benchmark-handover/docs/TAU_SPIN_BENCHMARK.md)
-gives the exact setup and commands. Start a separate Bash session for its
-April 8 Key4hep environment. The runner reads HepMC3 with `pyhepmc` and STDHEP
-with `pyLCIO.io.StdHepReader.StdHepReader`. It decompresses gzip input into
-temporary storage.
+Start with the original November 30 PYTHIA8 HepMC3 inputs for
+`P8H_20261130`. The benchmark reads generator records directly.
+Use a fresh Bash shell for the RAW analysis and a private writable output
+directory. The dated April 8 setup below is the spin analysis environment.
 
-| CLI label | Frozen raw input | Events |
-| --- | --- | ---: |
-| `KKMC` | KKMCee + TAUOLA under `/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/KKMCee/20261019/` | 120,000 |
-| `P8` | Standalone PYTHIA8 under `/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/samples_pythia_20260909/hepmc/` | 10,000 |
-| `W` | WHIZARD + PYTHIA6, `/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/stdhep/winter2023/wzp6_ee_tautau_ecm91p2/events_000242385.stdhep.gz` | 100,000 |
+```bash
+cd "$analysis"
+source /cvmfs/sw.hsf.org/key4hep/releases/2026-04-08/x86_64-almalinux9-gcc14.2.0-opt/key4hep-stack/2026-04-08-i6h4f2/setup.sh
+work=$(mktemp -d "${STUDENT_OUTPUT_ROOT:-${TMPDIR:-/tmp}}/tau-spin.XXXXXXXX")
+mkdir "$work/mpl"
+export MPLCONFIGDIR="$work/mpl" PYTHONDONTWRITEBYTECODE=1
+python -B -m pytest -q -p no:cacheprovider tests/test_fcc_tau_spin{,_edm4hep_adapter,_likelihood,_rho}.py \
+  tests/test_tau_spin_raw_rec_diagnosis.py tests/test_tau_spin_raw_sparse_summary.py
 
-Start with the guide's `summarize` command on the three retained JSONs to
-generate six CSVs and four PNGs without rereading the raw samples. For a
-full replay, run the guide's `sample` commands, then point `summarize` at
-your own JSONs in a fresh Lustre directory. The benchmark uses the September
-standalone PYTHIA8 sample.
+input=/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/generation/p8/20261130/hepmc
+runner=scripts/analysis/benchmark_tau_spin_raw_three_mc.py
+python -B "$runner" sample --sample P8 --format hepmc \
+  --input "$input/out_0.hepmc" --max-events 1000 --output "$work/pilot.json"
+python -B "$runner" summarize_one_sample --input "$work/pilot.json" --output-dir "$work/pilot"
+```
 
-Read the pi and rho angular plots separately, inspect their inclusive
-agreement and then read the combined likelihood. The production angle
-uses the incoming electron and terminal tau-minus in the tau-pair rest
-frame. The longitudinal axis and the pion and rho polarimeters are
-compared in the tau rest frame. These observables test whether decay
-products preserve spin information, even when tau production kinematics
-look reasonable. The historical WHIZARD+PYTHIA6 sample differs
-significantly from KKMCee+TAUOLA, especially for rho and the combined fit.
-The plotted intervals are statistical.
+Check that the pilot census totals 1,000 events, the angular counts sum to
+the inclusive counts, the fits and intervals are within [−1, 1], and the
+CSV fits match the JSON. Empty fits should appear as gaps. After these
+checks, make a full run in a fresh directory with sufficient space. Its
+first 1,000 events are the pilot events.
+
+```bash
+python -B "$runner" sample --sample P8 --format hepmc \
+  --input "$input" --max-events 100000 --output "$work/full.json"
+python -B "$runner" summarize_one_sample --input "$work/full.json" --output-dir "$work/full"
+```
+
+Read the pi-only and rho-only angular plots, then check their internal
+consistency and the combined and inclusive fits. The production angle uses
+the incoming electron and terminal tau-minus in the tau-pair rest frame.
+The longitudinal axis and decay polarimeters are compared in the tau rest
+frame. The intervals are statistical profile intervals.
+
+Official results live under
+`/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/analysis/tau_spin_raw_{1k,100k}/`.
+See the [spin benchmark guide](https://github.com/airqui/TausFCCee/blob/integration/fcc-tau-benchmark-handover/docs/TAU_SPIN_BENCHMARK.md)
+for the historical three-generator exercise, exact definitions and a
+font-cache workaround.
 
 In TausFCCee, `modules/fcc_tau_spin.py` defines `polarimetric_pi_nu()`,
 `polarimetric_rho_nu()`, `boost_four_vector()`, `cos_theta_tau_minus()`,
 `tau_minus_longitudinal_axis_in_rest()` and `fit_longitudinal_polarization()`.
 In `scripts/analysis/benchmark_tau_spin_raw_three_mc.py`, follow
 `raw_events()`, `analyze_sample()` and `fit_payload()`. Outputs are built
-by `summarize()`, `write_csv()`, `plot_channels()` and `plot_inclusive()`.
+by `summarize_one_sample()`, `write_csv()`, `plot_channels()` and `plot_inclusive()`.
 The benchmark guide lists the focused spin, rho, likelihood and adapter
 tests. Future work could study the longitudinal correlation `C_LL` in
 pi–pi, pi–rho, rho–pi and rho–rho decays under a separate scientific definition.
