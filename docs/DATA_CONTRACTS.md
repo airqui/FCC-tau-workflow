@@ -1,6 +1,6 @@
 # FCC-tau data contracts
 
-## Canonical versions
+## Campaign and product inventories
 
 Future campaigns use three YAML documents with distinct purposes:
 
@@ -10,7 +10,14 @@ Future campaigns use three YAML documents with distinct purposes:
 | input manifest | `fcc_tau_input_manifest_v1` | stable, order-independent source inventory |
 | product manifest | `fcc_tau_workflow_product_manifest_v2` | produced artifacts, scientific versions, provenance, and validation status |
 
-The association interface is `fcc_tau_association_v2`. It preserves the
+The association interface is `fcc_tau_association_v2`. Product manifests
+tell TausFCCee which EDM4hep REC file and assignment tables to read
+together. The REC file holds reconstructed PFOs, the MC particles and the
+candidate relations. `L_direct` records the immediate MC assignment and
+`L_ancestor` maps it to selected generator ancestry when resolved. Source
+manifests describe individual inputs and outputs. A campaign manifest
+gathers the source inventories and links to validation receipts that
+record the checks and results. The interface preserves the
 scientific definitions `truthlink_assignment_v1`,
 `truthlink_ancestor_assignment_v1`, and `selected_truth_v1`.
 
@@ -51,13 +58,13 @@ relations in an individual event. Additional producer collections are allowed.
 Production validation must reject missing required collections, unresolved or
 inconsistent endpoints, non-finite weights, inconsistent forward/inverse
 pairs, and conflicting relation producers. It must record collection and
-relation counts. These EDM4hep runtime checks are declared by the v2 schema;
-the metadata-only validators in Phase 0A.4a do not claim to execute them.
+relation counts. The pinned launcher runs these EDM4hep checks on its REC
+output. The structural manifest check described below has a smaller scope.
 
 ## Historical compatibility
 
 `fcc_tau_workflow_product_manifest_v1` remains readable for frozen products.
-A v2 manifest may describe suffixed relations only with
+A `fcc_tau_workflow_product_manifest_v2` manifest may describe suffixed relations only with
 `profile: legacy_truthlink_v1`, `manifest_purpose: historical_compatibility`,
 and `compatibility_mode: historical_read_only`. There is no implicit fallback
 from missing `RecoMCTruthLink` to `RecoMCTruthLinkTruthlinkV1`, and historical
@@ -70,5 +77,12 @@ PYTHONPATH=src python scripts/validation/validate_contracts.py
 PYTHONPATH=src python -m pytest -q tests/unit/test_product_manifest.py
 ```
 
-Runtime production validation and migration of the main TausFCCee comparison
-consumer are deliberately outside Phase 0A.4a.
+With `--product-manifest FILE`, the static check also checks required
+artifact paths, Parquet columns and the sample and source IDs stored in the
+tables. It does not recompute the artifact hashes or inspect MC indices in
+REC. The campaign publisher checks the stored hashes and verifies the
+association inventory against REC. The TausFCCee Phase 2B collector checks
+the receipt against the manifest, verifies the hashes of the REC, assignment
+and source receipt files it reads, and checks event coverage, PFO keys and
+ancestor targets during analysis. A quick look at a file or a change to an
+observable does not require a separate production validation.

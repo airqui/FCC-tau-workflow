@@ -18,7 +18,9 @@ The example below uses a REC file from the validated PYTHIA8 10k campaign.
 Its manifest records the November 26 Key4hep `Thu` build and
 `ILD_FCCee_v01`. For a different REC file, use its recorded environment
 and compact. Weekday views rotate. Check the setup and externals hashes
-against the campaign provenance before using a view that may have moved.
+against the campaign provenance before relying on the recorded build. If
+it has rotated out, check a compatible nightly with the REC and its
+geometry before displaying events. [Software updates](SOFTWARE_UPDATES.md)
 
 ```bash
 source /cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Thu/x86_64-el9-gcc16-opt/setup.sh

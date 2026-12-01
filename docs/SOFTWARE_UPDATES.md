@@ -1,7 +1,10 @@
 # Updating the FCC-tau software at IFIC
 
-Qualify an update with a new campaign profile and fresh Lustre output. Keep
-the pins, checkouts, and provenance of active and historical campaigns.
+FCC-tau currently uses rotating Key4hep nightlies. Use the documented build
+when it is still available and compatible. If it has rotated out, choose a
+newer nightly with the required components and qualify it in a copy of the
+campaign profile. Keep the provenance of existing datasets and the pins of
+active campaigns. No stable release has been selected.
 
 ## 1. Inspect the available nightlies
 
@@ -37,9 +40,9 @@ done < "$externals"
 ```
 
 Record the build date, architecture, setup and externals hashes,
-and installed revisions. When CVMFS reports a short revision, resolve it
-against the official upstream repository and record the full commit and
-its source. Check that the candidate supplies the components required
+installed revisions and geometry. Use the revision metadata from the
+installed build and record the full commit when available. Check that
+the candidate supplies the components required
 by the chosen ILDConfig, including official TrackMerger, Pandora and
 RecoMCTruthLinker. A weekday path can change between jobs.
 
@@ -67,14 +70,16 @@ on their pinned commits.
 
 ## 3. Qualify the new profile
 
-Copy a [working profile](STUDENT_HOWTO.md#6-configure-a-student-campaign-on-lustre)
-and update its `software` pins and ILDConfig path. Record the chosen compact
+Copy a [working profile](STUDENT_HOWTO.md#6-configure-a-student-campaign)
+and record the replacement's own `software` pins and ILDConfig path. The
+replacement has its own hashes and revisions. Record the chosen compact
 model, path, hash and k4geo revision together. Use a new campaign ID in both
-the profile and its input manifest. Choose an unused Lustre output root.
+the profile and its input manifest. Choose an unused output root. Private
+scratch is sufficient for a small local check.
 
 ```bash
 # Set profile to the new YAML, source_id to an input manifest ID,
-# and FCC_TAU_PRODUCTION to the fresh student Lustre root.
+# and FCC_TAU_PRODUCTION to your fresh writable output root.
 cd "$workflow"
 source "$setup"
 export PYTHONPATH="$workflow/src${PYTHONPATH:+:$PYTHONPATH}"
@@ -87,11 +92,10 @@ python -B scripts/workflow/run_pinned_campaign.py "$profile" --source-id "$sourc
 This launcher's preflight checks the pins and input without processing
 events. When qualifying a new stack for production, follow with one small
 authorized SIM/REC run in a fresh root and review its canonical REC receipt
-and assignment outputs before scaling. A mismatch blocks the new profile.
-Preserve the previous campaign and its records.
+and assignment outputs before scaling. For analysis of existing files,
+check that the replacement can read a representative input and run the
+needed analysis or display command. Record the environment used for that
+work alongside the original dataset provenance.
 
-A dated stable Key4hep release can be a candidate when its platform and
-installed components meet the same checks. Qualify it separately. The
-current pinned launcher reads LCG externals metadata. A stable distribution
-with different metadata needs an explicit provenance and validation path
-before using this launcher for that release.
+A stable Key4hep release may become the reference later. It would need
+separate compatibility checks and a way to record its software identity.

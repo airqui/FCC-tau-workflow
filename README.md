@@ -1,15 +1,11 @@
 # FCC-ee ILD tau workflow
 
-This repository provides the production and truth-association workflow for
-FCC-ee tau samples reconstructed with ILD. Its historical validated chain is:
-
-`STDHEP -> SIM -> REC -> RecoMCTruthLinkTruthlinkV1 -> L_direct -> L_ancestor -> versioned products`
-
-For all new campaigns, the canonical PFO-to-MC collection is the standard
-`RecoMCTruthLink`; the production method is recorded separately in the v2 data
-contract.
-
-The linker records candidate contributors; L_direct selects an immediate contributor and L_ancestor maps it to nearest unique selected generator provenance.
+This repository produces ILD reconstructed events and MC–PFO associations
+for FCC-ee tau studies. The standard `RecoMCTruthLink` collection records
+candidate contributors. `L_direct` selects the immediate MC contributor
+and `L_ancestor` maps it to the nearest unique selected generator ancestor
+when resolved. Product manifests record which REC files and assignment
+tables belong together so TausFCCee can use them consistently.
 
 The historical chain uses Key4hep `2026-08-21`, detector
 `ILD_FCCee_v01`, and ILDConfig commit
@@ -21,11 +17,11 @@ The historical chain uses Key4hep `2026-08-21`, detector
   workflow from fresh clones through the TausFCCee plot catalogue.
 - [Generator-level tau spin](docs/STUDENT_HOWTO.md#workflow-a--generator-level-tau-spin)
   starts from the raw generator samples.
-- [Event display with glced](docs/EVENT_DISPLAY.md) uses existing SIM and REC files.
+- [Event display with glced](docs/EVENT_DISPLAY.md) opens an existing REC file.
 - [Software updates](docs/SOFTWARE_UPDATES.md) explains how to qualify
   and pin a Key4hep and ILDConfig update.
-- [Handover publication checklist](docs/STUDENT_HANDOVER_PUBLICATION.md)
-  records the source files and external dependencies for the independent trial.
+- [Published handover record](docs/STUDENT_HANDOVER_PUBLICATION.md)
+  records the baseline and external dependencies used in the independent trial.
 - [Quick start](docs/QUICKSTART.md): one-file golden path and safe checks.
 - [Reconstruction chain](docs/RECONSTRUCTION_CHAIN.md): frozen SIM/REC setup,
   validation, and the two truth-link production modes.
