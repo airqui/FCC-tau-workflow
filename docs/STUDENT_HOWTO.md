@@ -85,6 +85,50 @@ source /cvmfs/sw.hsf.org/key4hep/releases/2026-04-08/x86_64-almalinux9-gcc14.2.0
 python -B examples/student/generator_tau.py "$raw" --events "$events" --out "$study/gen"
 ```
 
+La polarización longitudinal del $\tau^-$ es la asimetría entre las
+poblaciones de helicidad positiva y negativa, $N_+$ y $N_-$:
+
+$$
+P_L = \frac{N_+ - N_-}{N_+ + N_-}.
+$$
+
+En el sistema de reposo del par $Q=p_{\tau^-}+p_{\tau^+}$, el ángulo de
+producción se mide entre el electrón incidente y el $\tau^-$ terminal:
+
+$$
+\cos\theta_\tau = \hat{\mathbf p}_{e^-}^{\,Q}
+                  \cdot \hat{\mathbf p}_{\tau^-}^{\,Q}.
+$$
+
+En el sistema de reposo del $\tau^-$ (indicado por $*$), se proyecta el
+vector polarimétrico $\mathbf h^*$ sobre el eje longitudinal
+$\hat{\mathbf s}_L^*$ transportado desde el sistema del par:
+
+$$
+h_L = \mathbf h^* \cdot \hat{\mathbf s}_L^*.
+$$
+
+Para $\tau^-\to\pi^-\nu_\tau$, el polarímetro es la dirección del pion en
+reposo del tau y la distribución ideal es
+
+$$
+\frac{1}{N}\frac{dN}{dh_L} = \frac{1+P_L h_L}{2}.
+$$
+
+Para ambos canales, el ajuste maximiza la log-verosimilitud
+
+$$
+\log L(P_L) = \sum_i \log(1+P_L h_{L,i}).
+$$
+
+Cada evento aporta un valor de $h_L$. Se ajusta un único $P_L$ por canal
+para la población de un intervalo angular o para el conjunto inclusivo.
+
+Para las convenciones y derivaciones, consulta en `TAU_SPIN_BENCHMARK.md`
+los [sistemas de referencia y el ángulo](https://github.com/airqui/TausFCCee/blob/integration/fcc-tau-benchmark-handover/docs/TAU_SPIN_BENCHMARK.md#frames-production-angle-and-longitudinal-axis),
+los [polarímetros](https://github.com/airqui/TausFCCee/blob/integration/fcc-tau-benchmark-handover/docs/TAU_SPIN_BENCHMARK.md#polarimeters-and-validation-history)
+y la [verosimilitud](https://github.com/airqui/TausFCCee/blob/integration/fcc-tau-benchmark-handover/docs/TAU_SPIN_BENCHMARK.md#common-likelihood).
+
 En `TausFCCee/examples/student/generator_tau.py`, el bucle
 `for event in islice(...)` lee un evento cada vez. `find_beams()` y
 `find_tau_pair()` de `modules/fcc_tau_spin.py` seleccionan los haces y los
@@ -98,12 +142,22 @@ En el mismo módulo, `inspect_terminal_decay()` y
 Para el rho, la macro combina `polarimetric_rho_nu()`,
 `boost_four_vector()` y `tau_minus_longitudinal_axis_in_rest()`.
 `project_direction()` del benchmark RAW proyecta el vector sobre ese eje.
-El ejemplo guarda la cinemática y el `h_L` inclusivo en
-`generator_tau.png`. En `h_l_por_intervalo.png` hay un panel por
-intervalo de `cos(theta_tau)` con los histogramas de π y ρ. `fit_longitudinal_polarization()` ajusta cada intervalo angular y
-el conjunto inclusivo. `fits.csv` registra el número de entradas, el
-ajuste y su intervalo estadístico. Una celda vacía indica un ajuste
-indisponible.
+Los histogramas de entrada muestran la densidad de $h_L$ de los eventos
+que entran en el ajuste. `generator_tau.png` incluye la distribución
+inclusiva y `h_l_por_intervalo.png` muestra un panel por intervalo
+angular. Cada curva tiene área uno en su propio canal y selección,
+con los mismos bins para π y ρ. La leyenda indica el número de entradas
+y se omiten las curvas vacías. `fit_longitudinal_polarization()` usa
+los valores individuales de $h_L$. `fits.csv` registra el número de
+entradas, el ajuste y su intervalo estadístico. Una celda vacía indica
+que el ajuste no está disponible.
+
+Como resultado del ajuste, la figura `polarizacion_diferencial.png` superpone los canales πν y ρν. Cada
+punto muestra el `P_L` ajustado en el centro de uno de los cuatro
+intervalos de `cos(theta_tau)`. Las barras verticales van del límite
+inferior al superior del intervalo estadístico del ajuste de máxima
+verosimilitud. La figura reutiliza los ajustes de `fits.csv` y omite
+los intervalos sin ajuste. La línea horizontal marca `P_L = 0`.
 
 **Prueba una variación.** Añade un corte en energía después de construir
 `tau` y antes de llenar las listas. Cambia los bins de los histogramas
