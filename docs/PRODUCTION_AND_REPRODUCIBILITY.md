@@ -1,8 +1,31 @@
 # Producción y reproducibilidad de campañas
 
-Esta guía reúne la configuración de campañas, HTCondor, la publicación y
-la reproducción del catálogo. Para analizar un fichero, sigue la
-[guía de ejercicios](STUDENT_HOWTO.md).
+La referencia científica actual es la **producción oficial PYTHIA8
+`P8H_20261130` de 100.000 eventos**, simulada y reconstruida con
+`ILD_FCCee_v01`. Sus resultados permiten estudiar la reconstrucción,
+la identificación de partículas y los productos de desintegración del tau.
+El ejemplo histórico de 10.000 eventos se conserva para reproducir los
+resultados de aquel conjunto. Para analizar un fichero individual, sigue
+la [guía de ejercicios](STUDENT_HOWTO.md).
+
+## Datos de generador, simulación y reconstrucción
+
+| Fichero | Información física |
+| --- | --- |
+| RAW (HepMC3) | Registro del generador, con partículas, cuatro-momentos, vértices y genealogía. Permite estudiar la cinemática y las desintegraciones antes de simular el detector. |
+| SIM (EDM4hep) | Resultado del transporte de partículas por el detector simulado. Contiene información MC y depósitos simulados en los subdetectores, que sirven de entrada a la reconstrucción. |
+| REC (EDM4hep) | Resultado de la reconstrucción. Incluye `PandoraPFOs` (objetos reconstruidos mediante *particle flow*), `MCParticles` (verdad MC almacenada) y los vínculos entre ambos. |
+
+`RecoMCTruthLink` contiene los candidatos a contribuyente MC de cada
+PFO. Los pesos empaquetados recogen las contribuciones de traza y
+calorímetro. Un PFO puede tener varios candidatos. `L_direct` selecciona
+un contribuyente MC inmediato a partir de esos vínculos, que puede ser
+una partícula secundaria. `L_ancestor` sigue su genealogía hasta el
+ancestro más cercano que satisface la selección de verdad de generador.
+Si la asignación carece de un candidato único según las reglas del
+extractor, queda sin resolver. Los dos extractores están en
+`scripts/workflow/extract_truthlink_assignments.py` y
+`scripts/workflow/extract_lancestor_assignments.py`.
 
 ## 1. Configurar una campaña
 
@@ -83,7 +106,14 @@ solo las fuentes afectadas en un directorio nuevo. Si REC ya pasó, puedes
 reutilizarlo y extraer las asignaciones en rutas nuevas. Publica una vez
 que todas las fuentes requeridas hayan pasado.
 
-## 3. Publicar y revisar el manifiesto V2
+## 3. Publicar los ficheros y sus comprobaciones técnicas
+
+Un manifiesto es un inventario de ficheros. El de entrada identifica
+las fuentes del generador y el de productos reúne los REC, las tablas
+de asociaciones y sus comprobantes. `V2` identifica el formato de ese
+inventario en el código. Los comprobantes registran controles técnicos,
+como recuentos, colecciones esperadas, consistencia de las asociaciones
+y sumas de verificación. La interpretación física se hace en el análisis.
 
 Para la producción compartida de noviembre, el
 [procedimiento de Lustre](/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/README.md)
@@ -111,13 +141,77 @@ eventos sin PFO en el inventario.
 
 `validate_contracts.py` verifica el esquema, las rutas y los campos de
 identidad. El publicador verifica además las sumas y el inventario. El
-colector de Phase 2B vuelve a comprobar las sumas de los productos que
+lector del catálogo vuelve a comprobar las sumas de los productos que
 lee y su correspondencia con los eventos, los PFO y los ancestros.
 
-## 4. Reproducir Phase 2B_v4
+## 4. Estudiar el rendimiento de la reconstrucción y los decaimientos del tau
 
-Usa el manifiesto histórico validado de 10k y su comprobante de interfaz.
-El [procedimiento v4](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md)
+El catálogo llamado `Phase 2B_v4` en los ficheros compara la verdad MC
+seleccionada con los objetos reconstruidos por Pandora. Para la muestra
+oficial de 100.000 eventos, los resultados y su configuración se encuentran
+en [el catálogo de la producción oficial](/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/analysis/phase2b_v4_100k/PLOT_CATALOG.md).
+En ese mismo directorio están `PLOT_GALLERY.md` y `REPRODUCE.md`.
+Los ficheros de entrada del catálogo son `validation_100k/products.yaml`
+y `validation_100k/interface_validation.json` bajo
+`/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/`.
+
+El catálogo reúne estos estudios:
+
+- Distribuciones de momento, energía y ángulos de las `MCParticles`
+  seleccionadas y de los `PandoraPFOs`, junto con multiplicidades por evento
+  y composición por especie, tipo reconstruido y carga.
+- Eficiencia de asociación MC–PFO y recuentos de partículas con un PFO,
+  con varios PFO y un representante elegido, con empate ambiguo o sin
+  PFO asignado. Los diagnósticos por PFO recogen además los estados de
+  la asignación, incluidos los casos sin ancestro resuelto.
+- Eficiencia y pureza del tipo de partícula asignado por Pandora, con
+  matrices que comparan especies según el valor absoluto del código PDG.
+  Estas medidas caracterizan el tipo que guarda Pandora. La validación
+  de CPID requeriría evaluar las salidas de CPID.
+- Respuesta en momento `p_REC / p_MC` para partículas cargadas y en
+  energía `E_REC / E_MC` para fotones. Se usan pares exclusivos de
+  `L_ancestor`, con igualdad de carga para las partículas cargadas y
+  un PFO neutro de tipo fotón para los fotones. También se estudian
+  residuos de momento y angulares. Se resumen con la mediana y la
+  semianchura del intervalo central del 68 %, `(q84 − q16) / 2`.
+- Origen de los fotones a partir de la genealogía MC, con distribuciones
+  cinemáticas, fracciones de asociación y respuesta en energía por grupo.
+- Categorías de desintegración del tau terminal, como los modos leptónicos
+  y hadrónicos de una o tres partículas cargadas. Se cuentan sus productos
+  visibles, los piones neutros de la topología y la presencia de kaones.
+
+### Denominadores de las eficiencias y purezas
+
+| Medida | Numerador | Denominador |
+| --- | --- | --- |
+| Eficiencia de reconstrucción con asociación MC–PFO aceptada | Partículas MC con un solo PFO asignado por `L_ancestor`, o con varios y un representante elegido sin empate | Todas las partículas MC seleccionadas de la especie, en el intervalo correspondiente si la medida es diferencial |
+| Eficiencia de identificación por Pandora | Partículas MC con exactamente un PFO asignado por `L_ancestor` y el mismo código PDG absoluto | Todas las partículas MC seleccionadas de la especie |
+| Fracción de acierto condicionada a un solo PFO | El mismo recuento de identificaciones correctas | Partículas MC seleccionadas de la especie con exactamente un PFO asignado |
+| Pureza del tipo Pandora | PFO seleccionados cuyo ancestro resuelto tiene el mismo código PDG absoluto | Todos los PFO seleccionados de ese tipo Pandora, incluidos los ambiguos y no resueltos |
+
+La eficiencia de reconstrucción que se publica incluye el requisito de
+asociación aceptada. El recuento `with_any_assigned_pfo` incluye también
+los empates. La selección inclusiva mantiene la población de partida.
+La fiducial aplica `p > 1 GeV` y `|cos θ| < 0.95`. Las eficiencias y
+la respuesta aplican el corte al objeto MC. En la pureza y los espectros
+de PFO, el corte se aplica a los propios PFO.
+
+### Dónde se construyen los observables
+
+Las rutas siguientes son relativas al clon de TausFCCee:
+
+| Tarea | Fichero y funciones |
+| --- | --- |
+| Ejecutar el catálogo y fijar cortes e intervalos | `scripts/analysis/run_phase2b_catalogue.py` (`main()`, `load_config()`). La configuración está en `configs/analysis/fcc_performance_catalogue_v4.yaml` y cada ejecución guarda su `CONFIG.yaml`. |
+| Leer REC, seleccionar verdad y formar pares | `scripts/analysis/run_phase2a_performance.py` (`collect()`, `matching_tables()`, `response_row()`, `tau_rows()`). La selección MC reside en `selected_truth_particle()` de `modules/fcc_truth_definitions.py`. |
+| Aplicar cortes, clasificar fotones y tabular los productos del tau | `scripts/analysis/run_phase2b_refinement.py` (`run_refinement()`, `selection_tables()`, `classify_photon()`, `origin_tables()`, `daughter_tables()`). La clasificación del tau terminal está en `classify_terminal_tau()` de `modules/fcc_mc_comparison.py`. |
+| Construir los histogramas y las matrices | `prepare_tables()` y `spectra()` en `scripts/analysis/run_phase2b_catalogue.py`. Las matrices de eficiencia y pureza se construyen en `pandora_matrices()` de `modules/fcc_catalogue_v3.py`. |
+| Calcular y representar residuos y resoluciones | `performance_residuals()` de `modules/fcc_mc_comparison.py` calcula los residuos por par. `residual_tables()` de `scripts/analysis/run_phase2b_refinement.py` crea histogramas y resúmenes por intervalo. `render_refinement()` de `modules/fcc_performance_refinement_plots.py` genera las figuras, incluidas las matrices y las de residuos. |
+
+### Reproducir el ejemplo histórico de 10.000 eventos
+
+Usa el manifiesto histórico validado y su comprobante de interfaz.
+El [procedimiento de reproducción histórico](/lhome/ific/a/airqui/FCC/pythia8_pr209_10k_psbc35/analysis/phase2b_v4/REPRODUCE.md)
 registra el entorno original. Si la vista `Thu` ha rotado, comprueba un
 reemplazo compatible con las entradas existentes y registra el entorno
 utilizado.
@@ -142,13 +236,6 @@ MPLCONFIGDIR="$replay/matplotlib" XDG_CACHE_HOME="$replay" \
     --output-dir "$replay/catalogue"
 ```
 
-El catálogo de referencia contiene 57 PNG inclusivos, 57 fiduciales,
-84 tablas CSV y ocho conjuntos Parquet. `CONFIG.yaml` contiene los
-intervalos de los histogramas y los cortes. La selección inclusiva no
-aplica cortes y la fiducial usa `p > 1 GeV` y `|cos θ| < 0.95`.
-
-Para reutilizar la producción de noviembre, busca
-`validation_100k/products.yaml` y su comprobante en
-`/lustre/ific.uv.es/prj/gl/abehep.flc/FCC/ILD20261130/`.
-Usa el comprobante emitido por el publicador. El catálogo valida el
-manifiesto, las fuentes y las identidades de los eventos sin PFO.
+La ejecución histórica guarda 57 figuras PNG por selección (inclusiva y
+fiducial), 84 tablas CSV y ocho conjuntos Parquet. El catálogo comprueba
+el inventario, las fuentes y las identidades de los eventos sin PFO.
