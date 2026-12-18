@@ -70,7 +70,7 @@ on their pinned commits.
 
 ## 3. Qualify the new profile
 
-Copy a [working profile](STUDENT_HOWTO.md#6-configure-a-student-campaign)
+Copy a [working profile](PRODUCTION_AND_REPRODUCIBILITY.md#1-configurar-una-campaña)
 and record the replacement's own `software` pins and ILDConfig path. The
 replacement has its own hashes and revisions. Record the chosen compact
 model, path, hash and k4geo revision together. Use a new campaign ID in both

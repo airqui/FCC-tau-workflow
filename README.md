@@ -14,8 +14,10 @@ The historical chain uses Key4hep `2026-08-21`, detector
 ## Start here
 
 - [Student HOW-TO at IFIC](docs/STUDENT_HOWTO.md) covers the official ILD
-  workflow from fresh clones through the TausFCCee plot catalogue.
-- [Generator-level tau spin](docs/STUDENT_HOWTO.md#workflow-a--generator-level-tau-spin)
+  exercises for generator records, reconstructed events and MC–PFO associations.
+- [Production and reproducibility](docs/PRODUCTION_AND_REPRODUCIBILITY.md)
+  covers campaign publication, HTCondor and catalogue reproduction.
+- [Generator-level tau spin](docs/STUDENT_HOWTO.md#3-tau-y-polarización-a-nivel-generador)
   starts from the raw generator samples.
 - [Event display with glced](docs/EVENT_DISPLAY.md) opens an existing REC file.
 - [Software updates](docs/SOFTWARE_UPDATES.md) explains how to qualify
